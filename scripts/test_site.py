@@ -453,6 +453,7 @@ class LeakTest(CheckerTestCase):
             '<a href="?lang=en">English</a>'
             '<a href="#%E4%BA%A7%E5%93%81">产品</a>'
             '<a href="product%2Ddetails.html">Product</a>'
+            '<a href="/QuantAdvisorResearch/">Advisory site</a>'
             "</div>\n",
         )
         (self.root / "site/ok.png").write_bytes(_make_png())

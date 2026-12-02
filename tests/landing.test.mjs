@@ -20,7 +20,7 @@ const ALLOWED_LINKS = new Set([
   "https://github.com/QuantStrategyLab/QuantPlatformKit",
   "https://github.com/QuantStrategyLab/UsEquityStrategies",
   "https://github.com/QuantStrategyLab/QuantAdvisorResearch",
-  "https://quantstrategylab.github.io/QuantAdvisorResearch/"
+  "/QuantAdvisorResearch/"
 ]);
 
 function themeTokens(theme) {
@@ -173,7 +173,7 @@ test("all anchors target existing ids or allow-listed public pages", () => {
     }
   }
   assert.ok(hrefs.includes("https://github.com/QuantStrategyLab"));
-  assert.ok(hrefs.includes("https://quantstrategylab.github.io/QuantAdvisorResearch/"));
+  assert.ok(hrefs.includes("/QuantAdvisorResearch/"));
   assert.ok(hrefs.includes("https://github.com/QuantStrategyLab/QuantAdvisorResearch"));
   assert.ok(hrefs.includes("https://github.com/QuantStrategyLab/QuantPlatformKit"));
   assert.ok(hrefs.includes("https://github.com/orgs/QuantStrategyLab/repositories"));
