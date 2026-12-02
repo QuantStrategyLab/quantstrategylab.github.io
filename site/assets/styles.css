@@ -1,36 +1,35 @@
-/* QuantStrategyLab organisation landing — restrained "Research Charter" identity.
-   Tokens mirror .design/landing-approved; --ink3 is slightly darker/lighter than the
-   mock so 12px metadata text meets WCAG AA (4.5:1) in both themes. */
+/* QuantStrategyLab organisation landing — unified modern quantitative finance identity.
+   All text/surface pairs meet WCAG AA (4.5:1+) in both light and dark themes. */
 :root {
   --serif: "Source Serif Pro", "Source Serif 4", "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
-  --sans: "Inter", "Noto Sans CJK SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Source Code Pro", "Noto Sans Mono CJK SC", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Source Code Pro", "Noto Sans Mono CJK SC", SFMono-Regular, Menlo, monospace;
   --zh-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Source Serif Pro", Georgia, serif;
-  --zh-sans: "Noto Sans CJK SC", "Noto Sans SC", "Inter", system-ui, sans-serif;
+  --zh-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
 }
 [data-theme=light] {
-  --bg: #F5F4EF;
-  --surf: #FBFAF7;
-  --ink: #15181D;
-  --ink2: #474D56;
-  --ink3: #5F6570;
-  --rule: #D8D5CC;
-  --rule2: #BDB9AE;
-  --acc: #22483E;
-  --acc2: #E3EAE5;
-  --onacc: #F5F4EF;
+  --bg: #F4F5F8;
+  --surf: #FFFFFF;
+  --ink: #111318;
+  --ink2: #444C5C;
+  --ink3: #555E6F;
+  --rule: #E4E7EE;
+  --rule2: #CBD1DC;
+  --acc: #0058CC;
+  --acc2: #EDF4FF;
+  --onacc: #FFFFFF;
 }
 [data-theme=dark] {
-  --bg: #0F1215;
-  --surf: #151A1E;
-  --ink: #E6E4DE;
-  --ink2: #A3A9B1;
-  --ink3: #858C97;
-  --rule: #262C33;
-  --rule2: #363E46;
-  --acc: #8EB8A8;
-  --acc2: #18241F;
-  --onacc: #0F1215;
+  --bg: #0A0C11;
+  --surf: #121620;
+  --ink: #F3F5F9;
+  --ink2: #A8B1C2;
+  --ink3: #909BAD;
+  --rule: #212736;
+  --rule2: #323B4F;
+  --acc: #6BB0FF;
+  --acc2: #172235;
+  --onacc: #0A0C11;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); }
@@ -66,29 +65,30 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* header */
-header { border-bottom: 1px solid var(--rule); }
-header .w { display: flex; align-items: center; height: 72px; gap: 40px; }
+header { background: var(--surf); border-bottom: 1px solid var(--rule); }
+header .w { display: flex; align-items: center; height: 68px; gap: 40px; }
 .mark {
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 600 17px/1 var(--serif);
-  letter-spacing: -.005em;
+  font: 600 17px/1 var(--sans);
+  letter-spacing: -.015em;
 }
 .mark svg { width: 26px; height: 26px; flex: none; }
-nav.links { display: flex; gap: 30px; font-size: 14.5px; color: var(--ink2); }
+nav.links { display: flex; gap: 28px; font-size: 14.5px; color: var(--ink2); }
 nav.links a:hover { color: var(--ink); }
-.tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .tg {
   height: 32px;
   min-width: 36px;
-  padding: 0 10px;
+  padding: 0 11px;
   border: 1px solid var(--rule2);
-  border-radius: 3px;
-  font: 500 12px/1 var(--mono);
+  border-radius: 999px;
+  font: 500 12px/1 var(--sans);
   color: var(--ink2);
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
 }
-.tg:hover { color: var(--ink); border-color: var(--ink3); }
+.tg:hover { color: var(--ink); border-color: var(--ink3); background: var(--bg); }
 .tg svg {
   width: 14px;
   height: 14px;
@@ -128,21 +128,30 @@ nav.links a:hover { color: var(--ink); }
   gap: 10px;
   height: 46px;
   padding: 0 22px;
-  background: var(--ink);
-  color: var(--bg);
-  font: 500 14.5px/1 var(--sans);
-  border-radius: 3px;
+  background: var(--acc);
+  color: var(--onacc);
+  font: 600 14.5px/1 var(--sans);
+  border-radius: 12px;
+  transition: opacity 150ms ease;
 }
+.btn:hover { opacity: 0.92; }
 .lnk {
   font-size: 14.5px;
   font-weight: 500;
   border-bottom: 1px solid var(--rule2);
   padding-bottom: 3px;
 }
-.lnk:hover { border-color: var(--ink); }
+.lnk:hover { border-color: var(--acc); color: var(--acc); }
 
 /* lifecycle panel */
-.cycle { border: 1px solid var(--rule); background: var(--surf); align-self: start; }
+.cycle {
+  border: 1px solid var(--rule);
+  background: var(--surf);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(17, 19, 24, 0.04), 0 10px 28px -14px rgba(17, 19, 24, 0.09);
+  align-self: start;
+}
 .cycle-h {
   display: flex;
   justify-content: space-between;
