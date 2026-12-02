@@ -49,6 +49,10 @@ PLACEHOLDER_SUBDOMAIN = re.compile(
 URL_TOKEN = re.compile(r"https?://[^\s)\]\"'<>`]+", re.IGNORECASE)
 FENCED_BLOCK = re.compile(r"^```.*?^```", re.DOTALL | re.MULTILINE)
 
+# Same-origin sibling GitHub Pages project sites published from other public
+# repositories under this organization (not stored under this repo's `site/`).
+SIBLING_PAGES_PATHS = frozenset({"/QuantAdvisorResearch/"})
+
 
 class FileContext(NamedTuple):
     """Per-file material the leak predicates need to judge a match."""
@@ -1138,6 +1142,8 @@ def check_site_links_and_safety(
                         frag = urllib.parse.unquote(raw.split("#", 1)[1])
                         if not _is_valid_fragment(frag):
                             _emit("links", f"broken fragment link -> {target}")
+                elif raw.split("#", 1)[0].split("?", 1)[0] in SIBLING_PAGES_PATHS:
+                    continue
                 else:
                     resolved = resolve_site_asset_href(rel, raw, allow_root=True)
                     if resolved is None:
