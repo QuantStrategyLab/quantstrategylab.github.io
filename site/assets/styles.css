@@ -33,7 +33,6 @@
   --onacc: #0F1215;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-::-webkit-scrollbar { width: 0; }
 html { background: var(--bg); }
 body {
   background: var(--bg);
@@ -276,6 +275,18 @@ footer .meta {
   gap: 20px;
 }
 
+@media (max-width: 1024px) {
+  .w { padding: 0 32px; }
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 52px; }
+  .s-h { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+  .sys { grid-template-columns: repeat(2, 1fr); }
+  .sys article:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .sys article:not(:nth-child(2n+1)) { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .prin { gap: 0 40px; }
+  .idx .row { grid-template-columns: 190px 1fr 120px 24px; gap: 20px; }
+  footer .fin { gap: 40px; }
+}
+
 @media (max-width: 760px) {
   body { font-size: 15px; }
   .w { padding: 0 20px; }
@@ -319,7 +330,7 @@ footer .meta {
   :lang(zh-CN) .s-h h2 { font-size: 23px; }
   .s-h p { font-size: 15px; }
   .sys { grid-template-columns: 1fr; }
-  .sys article, .sys article:not(:nth-child(3n+1)) { padding: 22px 0 24px; border-left: 0; }
+  .sys article, .sys article:not(:nth-child(3n+1)), .sys article:not(:nth-child(2n+1)) { padding: 22px 0 24px; border-left: 0; }
   .prin { grid-template-columns: 1fr; }
   .prin li { grid-template-columns: 44px 1fr; padding: 18px 0; }
   .idx .row { grid-template-columns: 1fr 20px; gap: 4px 12px; padding: 16px 0; }
