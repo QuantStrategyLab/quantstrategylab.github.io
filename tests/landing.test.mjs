@@ -266,8 +266,11 @@ test("the four approved sections appear in order", () => {
   for (const layer of ["Layer 0", "Layer 1", "Layer 2", "Layer 3"]) {
     assert.ok(html.includes(layer), `missing architecture ${layer}`);
   }
-  for (const value of ["15", "30", "50", "0.35", "0.65", "1.00"]) {
-    assert.ok(html.includes(value), `missing risk value ${value}`);
+  for (const value of ["15", "30", "50"]) {
+    assert.match(html, new RegExp(`class="budget-value">${value}<`), `missing drawdown budget ${value}`);
+  }
+  for (const value of ["0.35", "0.65", "1.00"]) {
+    assert.match(html, new RegExp(`class="lambda-value">${value.replace(".", "\\.")}<`), `missing lambda ${value}`);
   }
   assert.ok(html.includes("λ × portfolio + (1 − λ) × SHY"), "missing the sizing formula");
   assert.equal((html.match(/class="rule"/g) || []).length, 4, "expected four enforced rules");

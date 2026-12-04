@@ -35,7 +35,7 @@
   --qsl-focus: #2F55C8;
   --qsl-focus-night: #AEBDFF;
 
-  /* Legacy aliases kept for the published icon markup and older embeds. */
+  /* Legacy aliases: tests/landing.test.mjs pins the full token set, including these. */
   --bg: #F8F9FB;
   --surf: #FFFFFF;
   --ink: #15161F;
@@ -351,6 +351,7 @@ nav.links a:hover { color: var(--qsl-night-ink); }
   overflow-wrap: anywhere;
 }
 .formula-band .tip-wrap { align-self: center; }
+.budget-label { margin: 0; font-size: 12.5px; color: var(--qsl-ink-3, inherit); }
 
 /* rules */
 .rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -446,8 +447,15 @@ footer .meta {
   background: var(--qsl-night);
   transform: rotate(45deg);
 }
-.arch-head .tip-panel { left: auto; right: 0; }
-.arch-head .tip-panel::before { left: auto; right: 12px; }
+/* Tips near a right edge open leftwards so the panel stays on screen. */
+.arch-head .tip-panel,
+.formula-band .tip-panel,
+.section-side .tip-panel { left: auto; right: 0; }
+.arch-head .tip-panel::before,
+.formula-band .tip-panel::before,
+.section-side .tip-panel::before { left: auto; right: 12px; }
+/* Bridge the gap so the pointer can move from the button into the panel. */
+.tip-wrap::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
 .tip-panel[data-open="true"],
 .tip-btn:focus-visible:not([data-dismissed="true"]) + .tip-panel { display: block; }
 @media (hover: hover) and (pointer: fine) {
