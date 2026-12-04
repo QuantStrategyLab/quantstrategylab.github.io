@@ -179,7 +179,6 @@ test("all anchors target existing ids or allow-listed public pages", () => {
   assert.ok(hrefs.includes("https://github.com/orgs/QuantStrategyLab/repositories"));
   assert.ok(!hrefs.some((href) => /console|login|gateway/i.test(href)), "console/login links must not be published");
   assert.match(html, /<div class="row"><h3 data-i18n="i2"/, "reconciliation ledger must be unlinked text");
-  assert.match(html, /<div class="row"><h3 data-i18n="i4"/, "gateway console must be unlinked text");
 });
 
 test("page has no third-party requests or runtime network calls", () => {
@@ -228,8 +227,8 @@ test("landing head links one Direction A icon family and its manifest", () => {
   assert.match(html, /<link rel="icon" href="\/landing-light\.svg" type="image\/svg\+xml">/);
   assert.match(html, /<link rel="apple-touch-icon" href="\/landing-light-apple-touch-180\.png">/);
   assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/);
-  assert.match(html, /<meta name="theme-color" content="#E6E4DE" media="\(prefers-color-scheme: light\)">/);
-  assert.match(html, /<meta name="theme-color" content="#15181D" media="\(prefers-color-scheme: dark\)">/);
+  assert.match(html, /<meta name="theme-color" content="#F8F9FB" media="\(prefers-color-scheme: light\)">/);
+  assert.match(html, /<meta name="theme-color" content="#15161F" media="\(prefers-color-scheme: dark\)">/);
 });
 
 test("copy makes no performance, return or guarantee claims", () => {
@@ -246,4 +245,49 @@ test("site files contain no account identifiers, emails or tokens", () => {
   assert.doesNotMatch(all, /\b(?:acct|account)[-_]?\d{3,}\b/i, "account-like identifier");
   assert.doesNotMatch(all, /\b(?:sk|pk|ghp)_[A-Za-z0-9]{10,}\b/, "token-like value");
   assert.doesNotMatch(all, /\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/, "card-like number");
+});
+
+test("quiet-finance design tokens use the --qsl- namespace", () => {
+  for (const theme of THEMES) {
+    const tokens = themeTokens(theme);
+    for (const token of ["bg", "surf", "fill", "ink", "ink2", "ink3", "rule", "acc", "acc2", "onacc", "sage", "night", "night-ink", "night-ink2"]) {
+      assert.match(
+        tokens[`--qsl-${token}`] || "",
+        /^#[0-9A-Fa-f]{6}$/,
+        `${theme} is missing the --qsl-${token} token`
+      );
+    }
+  }
+});
+
+test("the four approved sections appear in order", () => {
+  const ids = [...html.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(ids, ["architecture", "risk", "rules", "index"]);
+  for (const layer of ["Layer 0", "Layer 1", "Layer 2", "Layer 3"]) {
+    assert.ok(html.includes(layer), `missing architecture ${layer}`);
+  }
+  for (const value of ["15", "30", "50", "0.35", "0.65", "1.00"]) {
+    assert.ok(html.includes(value), `missing risk value ${value}`);
+  }
+  assert.ok(html.includes("λ × portfolio + (1 − λ) × SHY"), "missing the sizing formula");
+  assert.equal((html.match(/class="rule"/g) || []).length, 4, "expected four enforced rules");
+});
+
+test("notes expose keyboard and touch state, not hover only", () => {
+  const buttons = [...html.matchAll(/<button\b[^>]*class="tip-btn"[^>]*>/g)].map((match) => match[0]);
+  assert.ok(buttons.length >= 3, "expected an i button for the notes");
+  for (const button of buttons) {
+    assert.match(button, /aria-expanded="false"/);
+    assert.match(button, /aria-controls="[^"]+"/);
+    assert.match(button, /aria-describedby="[^"]+"/);
+  }
+  assert.equal((html.match(/role="tooltip"/g) || []).length, buttons.length, "each tip needs a panel");
+  assert.match(css, /\.tip-wrap:hover \.tip-panel/);
+  assert.match(css, /\.tip-btn:focus-visible/);
+  assert.match(css, /\.tip-panel\[data-open="true"\]/);
+  assert.match(appJs, /tipButtons/);
+  assert.match(appJs, /aria-expanded/);
+  assert.match(appJs, /data-open/);
+  assert.match(appJs, /event\.key !== "Escape"/);
+  assert.doesNotMatch(html, /toggle\.js/);
 });
