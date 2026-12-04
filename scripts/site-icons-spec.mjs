@@ -301,10 +301,10 @@ export const SITES = [
       staticRimAlpha: 0,
       tabLight: "#F3F4F6",
       tabDark: "#16181D",
-      themeLight: "#E6E4DE",
-      themeDark: "#15181D",
-      themeColor: "#15181D",
-      backgroundColor: "#E6E4DE"
+      themeLight: "#F8F9FB",
+      themeDark: "#15161F",
+      themeColor: "#15161F",
+      backgroundColor: "#F8F9FB"
     },
     plate: { x: 0, y: 0, w: 64, h: 64, rx: 14 },
     borderWidth: 0,
