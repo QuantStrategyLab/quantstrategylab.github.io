@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QuantStrategyLab</title>
-<meta name="description" content="QuantStrategyLab is an independent research group building and testing systematic investment strategies under explicit risk controls. Research only; not investment advice.">
+<title>QuantStrategyLab — A personal quant system with its rules and code in the open</title>
+<meta name="description" content="A personal quant system: four capital layers, three risk tiers and one shared signal, with the rules and code in the open. Research only; not investment advice.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/landing-light.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/landing-light-apple-touch-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#E6E4DE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F9FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15161F" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/styles.css">
 <script>
   (function () {
@@ -41,17 +41,18 @@
 <header>
   <div class="w">
     <a class="mark" href="#top">
-      <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="24.5" height="24.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 19h14M6 15h9M6 11h12M6 7h6" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="5" width="3" height="3" fill="var(--acc)"/></svg>
+      <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="24.5" height="24.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 19h14M6 15h9M6 11h12M6 7h6" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="5" width="3" height="3" fill="var(--qsl-sage)"/></svg>
       <span>QuantStrategyLab</span>
     </a>
     <nav class="links" id="primary-nav" aria-label="Primary" data-i18n-aria="nav_label">
-      <a href="#systems" data-i18n="n1">Systems</a>
-      <a href="#principles" data-i18n="n2">Principles</a>
-      <a href="#index" data-i18n="n3">Publications</a>
-      <a href="https://github.com/QuantStrategyLab" data-i18n="n4">GitHub</a>
+      <a href="#architecture" data-i18n="n1">Architecture</a>
+      <a href="#risk" data-i18n="n2">Risk tiers</a>
+      <a href="#rules" data-i18n="n3">Rules</a>
+      <a href="#index" data-i18n="n4">Research</a>
+      <a href="https://github.com/QuantStrategyLab" data-i18n="n5">GitHub</a>
     </nav>
     <div class="tools">
-      <button type="button" class="tg js-lang" aria-label="Switch language">中文</button>
+      <button type="button" class="tg js-lang" aria-label="Switch language: 中文">中文</button>
       <button type="button" class="tg js-theme" aria-label="Switch colour theme" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button>
       <button type="button" class="tg menu js-menu" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
     </div>
@@ -59,85 +60,181 @@
 </header>
 
 <main class="w">
-  <section class="hero" aria-labelledby="hero-title">
-    <div>
-      <div class="eyebrow" data-i18n="h_eye">Quantitative research · Trading systems</div>
-      <h1 id="hero-title" data-i18n-html="h_title">Systematic strategies, decided on evidence and run under <em>explicit controls</em>.</h1>
-      <p class="lede" data-i18n="h_lede">QuantStrategyLab is an independent research group. We build and test systematic investment strategies, the baselines they must beat, and the risk, paper-trading and reconciliation systems that keep them honest.</p>
+
+  <section class="hero" id="architecture" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" data-i18n="h_title">A personal quant system with its rules and code in the open.</h1>
+      <p class="lede" data-i18n="h_lede">A personal quant system: four capital layers, three risk tiers and one shared signal, with the rules, code and limits in the open.</p>
       <div class="cta">
-        <a class="btn" href="#index"><span data-i18n="h_cta1">Read the research</span><span aria-hidden="true">→</span></a>
-        <a class="lnk" href="#principles" data-i18n="h_cta2">How we work</a>
+        <a class="btn" href="#index"><span data-i18n="h_cta1">Read the research publications</span><span aria-hidden="true">→</span></a>
+        <a class="lnk" href="https://github.com/QuantStrategyLab" data-i18n="h_cta2">View the open-source repositories</a>
       </div>
     </div>
-    <aside class="cycle" aria-labelledby="cyc">
-      <div class="cycle-h"><h2 id="cyc" data-i18n="c_title"></h2><span class="eyebrow" data-i18n="c_tag"></span></div>
-      <ol>
-        <li><span class="n">01</span><h3 data-i18n="c1"></h3><p data-i18n="c1p"></p><span class="g" data-i18n="c1g"></span></li>
-        <li><span class="n">02</span><h3 data-i18n="c2"></h3><p data-i18n="c2p"></p><span class="g" data-i18n="c2g"></span></li>
-        <li><span class="n">03</span><h3 data-i18n="c3"></h3><p data-i18n="c3p"></p><span class="g" data-i18n="c3g"></span></li>
-        <li class="own"><span class="n">04</span><h3 data-i18n="c4"></h3><p data-i18n="c4p"></p><span class="g" data-i18n="c4g"></span></li>
+
+    <figure class="arch" aria-labelledby="arch-label">
+      <figcaption class="arch-head" id="arch-label">
+        <span class="fig-label" data-i18n="fig_label">The system has four layers</span>
+        <span class="tip-wrap">
+          <button type="button" class="tip-btn" aria-label="Read the architecture note" aria-expanded="false" aria-describedby="arch-tip" aria-controls="arch-tip" data-i18n-aria="tip_arch">i</button>
+          <span class="tip-panel" id="arch-tip" role="tooltip">
+            <span data-i18n="fig_note">Layer 0 sits outside the system; Layer 1 is the fixed four slots; Layer 2 only warns each quarter; Layer 3 is three read-only AI sentinels.</span>
+          </span>
+        </span>
+      </figcaption>
+      <ol class="layers">
+        <li class="layer layer-0">
+          <span class="layer-n">Layer 0</span>
+          <span class="layer-title" data-i18n="l0">Emergency reserve, permanently isolated</span>
+          <p data-i18n="l0p">Living emergency cash and money-market funds stay outside the system, out of the allocation denominator, and never top up strategy losses.</p>
+        </li>
+        <li class="layer layer-1">
+          <span class="layer-n">Layer 1</span>
+          <span class="layer-title" data-i18n="l1">Fixed four slots</span>
+          <p data-i18n="l1p">The denominator is investable NAV after Layer 0; the four slot weights come from fixed rules.</p>
+          <div class="slot-bar" role="img" aria-label="A 70% / B 30%"><span class="slot-a">A 70%</span><span class="slot-b">B 30%</span></div>
+          <p class="slot-note"><span data-i18n="l1_c">C</span> <span data-i18n="l1_always">always</span> 0% <span class="dot">·</span> <span data-i18n="l1_d">D</span> <span data-i18n="l1_need">requires separate admission</span></p>
+        </li>
+        <li class="layer layer-2">
+          <span class="layer-n">Layer 2</span>
+          <span class="layer-title" data-i18n="l2">Quarterly Bayesian alerts</span>
+          <p data-i18n="l2p">Bucket posteriors update quarterly by source; alerts and de-risking advice only — signal parameters never change.</p>
+        </li>
+        <li class="layer layer-3">
+          <span class="layer-n">Layer 3</span>
+          <span class="layer-title" data-i18n="l3">Three AI sentinels</span>
+          <p data-i18n="l3p">Three fixed read-only checks: reconciliation, circuit-breaker isolation and assumption-drift radar.</p>
+          <div class="chips">
+            <span class="chip" data-i18n="l3c1">Reconciliation</span>
+            <span class="chip" data-i18n="l3c2">Fuse isolation</span>
+            <span class="chip" data-i18n="l3c3">Assumption drift</span>
+          </div>
+        </li>
       </ol>
-      <div class="cycle-f" data-i18n="c_foot"></div>
-    </aside>
+    </figure>
   </section>
 
-  <section class="s" id="systems" aria-labelledby="systems-title">
-    <div class="s-h">
-      <div><div class="eyebrow" data-i18n="s_eye"></div><h2 id="systems-title" data-i18n="s_title"></h2></div>
-      <p data-i18n="s_lede"></p>
+  <section class="section" id="risk" aria-labelledby="risk-title">
+    <div class="section-head">
+      <div>
+        <h2 id="risk-title" data-i18n="rk_title">Three risk tiers, one signal — only λ differs.</h2>
+      </div>
+      <div class="section-side">
+        <p data-i18n="rk_lede">All three tiers share one signal and differ only in the exposure coefficient λ; the remainder sits in short-duration Treasuries (SHY).</p>
+      </div>
     </div>
-    <div class="sys">
-      <article><div class="k"><span>01</span><span data-i18n="a1k"></span></div><h3 data-i18n="a1"></h3><p data-i18n="a1p"></p>
-        <dl><dt data-i18n="out"></dt><dd data-i18n="a1o"></dd></dl></article>
-      <article><div class="k"><span>02</span><span data-i18n="a2k"></span></div><h3 data-i18n="a2"></h3><p data-i18n="a2p"></p>
-        <dl><dt data-i18n="out"></dt><dd data-i18n="a2o"></dd></dl></article>
-      <article><div class="k"><span>03</span><span data-i18n="a3k"></span></div><h3 data-i18n="a3"></h3><p data-i18n="a3p"></p>
-        <dl><dt data-i18n="out"></dt><dd data-i18n="a3o"></dd></dl></article>
-      <article><div class="k"><span>04</span><span data-i18n="a4k"></span></div><h3 data-i18n="a4"></h3><p data-i18n="a4p"></p>
-        <dl><dt data-i18n="out"></dt><dd data-i18n="a4o"></dd></dl></article>
-      <article><div class="k"><span>05</span><span data-i18n="a5k"></span></div><h3 data-i18n="a5"></h3><p data-i18n="a5p"></p>
-        <dl><dt data-i18n="out"></dt><dd data-i18n="a5o"></dd></dl></article>
-      <article><div class="k"><span>06</span><span data-i18n="a6k"></span></div><h3 data-i18n="a6"></h3><p data-i18n="a6p"></p>
-        <dl><dt data-i18n="out"></dt><dd data-i18n="a6o"></dd></dl></article>
+
+    <div class="risk-grid">
+      <article class="risk-card risk-1">
+        <h3 data-i18n="cons">Conservative</h3>
+        <p class="budget-value">15<span class="unit">%</span></p>
+        <p class="budget-label" data-i18n="budget_label">Drawdown budget</p>
+        <p data-i18n="cons_p">The widest buffer, for capital that cannot take a drawdown.</p>
+        <div class="lambda"><span class="label" data-i18n="lam_label">Exposure λ</span><span class="lambda-value">0.35</span></div>
+        <div class="meter" aria-hidden="true"><span class="meter-035"></span></div>
+      </article>
+
+      <article class="risk-card risk-2">
+        <h3 data-i18n="bal">Balanced</h3>
+        <p class="budget-value">30<span class="unit">%</span></p>
+        <p class="budget-label" data-i18n="budget_label">Drawdown budget</p>
+        <p data-i18n="bal_p">A middle setting between long-horizon compounding and drawdown control.</p>
+        <div class="lambda"><span class="label" data-i18n="lam_label">Exposure λ</span><span class="lambda-value">0.65</span></div>
+        <div class="meter" aria-hidden="true"><span class="meter-065"></span></div>
+      </article>
+
+      <article class="risk-card risk-3">
+        <h3 data-i18n="growth">Growth</h3>
+        <p class="budget-value">50<span class="unit">%</span></p>
+        <p class="budget-label" data-i18n="budget_label">Drawdown budget</p>
+        <p data-i18n="growth_p">Full exposure in exchange for a deeper drawdown.</p>
+        <div class="lambda"><span class="label" data-i18n="lam_label">Exposure λ</span><span class="lambda-value">1.00</span></div>
+        <div class="meter" aria-hidden="true"><span class="meter-100"></span></div>
+      </article>
+    </div>
+
+    <div class="formula-band">
+      <span class="label" data-i18n="formula_label">Sizing rule</span>
+      <code data-i18n="formula">λ × portfolio + (1 − λ) × SHY</code>
+      <span class="tip-wrap">
+        <button type="button" class="tip-btn" aria-label="Read the sizing rule note" aria-expanded="false" aria-describedby="formula-tip" aria-controls="formula-tip" data-i18n-aria="tip_formula">i</button>
+        <span class="tip-panel" id="formula-tip" role="tooltip">
+          <span data-i18n="formula_note">λ is the share of capital exposed to the portfolio; the rest sits in short-duration Treasuries (SHY). λ never exceeds 1.00 and is never levered.</span>
+        </span>
+      </span>
     </div>
   </section>
 
-  <section class="s" id="principles" aria-labelledby="principles-title">
-    <div class="s-h">
-      <div><div class="eyebrow" data-i18n="p_eye"></div><h2 id="principles-title" data-i18n="p_title"></h2></div>
-      <p data-i18n="p_lede"></p>
+  <section class="section" id="rules" aria-labelledby="rules-title">
+    <div class="section-head">
+      <div>
+        <h2 id="rules-title" data-i18n="ru_title">Four hard rules in the code.</h2>
+      </div>
+      <div class="section-side">
+        <p data-i18n="ru_lede">Tests and gates enforce them, not intent.</p>
+        <span class="tip-wrap">
+          <button type="button" class="tip-btn" aria-label="Read the enforcement note" aria-expanded="false" aria-describedby="rules-tip" aria-controls="rules-tip" data-i18n-aria="tip_rule">i</button>
+          <span class="tip-panel" id="rules-tip" role="tooltip">
+            <span data-i18n="ru_note">Each rule has a test that fails the build when the rule is bypassed. A missing check is treated as a failing check.</span>
+          </span>
+        </span>
+      </div>
     </div>
-    <ol class="prin">
-      <li><div><h3 data-i18n="p1"></h3><p data-i18n="p1p"></p></div></li>
-      <li><div><h3 data-i18n="p2"></h3><p data-i18n="p2p"></p></div></li>
-      <li><div><h3 data-i18n="p3"></h3><p data-i18n="p3p"></p></div></li>
-      <li><div><h3 data-i18n="p4"></h3><p data-i18n="p4p"></p></div></li>
-      <li><div><h3 data-i18n="p5"></h3><p data-i18n="p5p"></p></div></li>
-      <li><div><h3 data-i18n="p6"></h3><p data-i18n="p6p"></p></div></li>
-    </ol>
+
+    <div class="rules-grid">
+      <article class="rule">
+        <h3 data-i18n="r1">Orders only in regular hours</h3>
+        <p data-i18n="r1p">US regular hours only, 09:30–16:00 ET (13:00 ET on half days); no overnight auto-ordering.</p>
+      </article>
+      <article class="rule">
+        <h3 data-i18n="r2">Circuit breaker</h3>
+        <p data-i18n="r2p">A latched FUSE stops new risk; any missing, stale or limit-breaching input is rejected and the action fails closed.</p>
+      </article>
+      <article class="rule">
+        <h3 data-i18n="r3">Read-only shadow ledger</h3>
+        <p data-i18n="r3p">Three shadow ledgers run read-only on the same signal and stay strictly separate from any live book.</p>
+      </article>
+      <article class="rule">
+        <h3 data-i18n="r4">AI reconciles, never orders</h3>
+        <p data-i18n="r4p">AI only reconciles, guards fuse isolation and watches for assumption drift; it never forecasts, tunes or places orders.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="s" id="index" aria-labelledby="index-title" style="border-bottom:0">
-    <div class="s-h">
-      <div><div class="eyebrow" data-i18n="i_eye"></div><h2 id="index-title" data-i18n="i_title"></h2></div>
-      <p data-i18n="i_lede"></p>
+  <section class="section section-last" id="index" aria-labelledby="index-title">
+    <div class="section-head">
+      <div>
+        <h2 id="index-title" data-i18n="i_title">Research and code</h2>
+      </div>
+      <div class="section-side">
+        <p data-i18n="i_lede">Publications and repositories are public records.</p>
+        <span class="tip-wrap">
+          <button type="button" class="tip-btn" aria-label="Read the publication note" aria-expanded="false" aria-describedby="pub-tip" aria-controls="pub-tip" data-i18n-aria="tip_pub">i</button>
+          <span class="tip-panel" id="pub-tip" role="tooltip">
+            <span data-i18n="pub_note">A public badge means the destination can be read without an account. Items without a public link are listed so the record is complete, not as an invitation.</span>
+          </span>
+        </span>
+      </div>
     </div>
-    <div class="idx">
-      <a class="row" href="/QuantAdvisorResearch/"><h3 data-i18n="i_qar_site">Advisory research site</h3><p data-i18n="i_qar_site_desc">Published weekly advisory research reports, archive and RSS feed.</p><span class="acc" data-i18n="pub">Public</span><span class="ar" aria-hidden="true">→</span></a>
-      <a class="row" href="https://github.com/QuantStrategyLab/QuantAdvisorResearch"><h3 data-i18n="i1">Research notes</h3><p data-i18n="i1p">Strategy reviews, evaluation methods and the reasoning behind each decision.</p><span class="acc" data-i18n="pub">Public</span><span class="ar" aria-hidden="true">→</span></a>
-      <div class="row"><h3 data-i18n="i2">Reconciliation ledger</h3><p data-i18n="i2p">Daily forward-only observation of broker records, with unreconciled items listed.</p><span class="acc" data-i18n="pub">Public</span><span class="sr-only" data-i18n="no_public_link">No public link is available.</span></div>
-      <a class="row" href="https://github.com/QuantStrategyLab/QuantPlatformKit"><h3 data-i18n="i3">Source code</h3><p data-i18n="i3p">Libraries, contracts and tests, maintained in public repositories.</p><span class="acc" data-i18n="pub">Public</span><span class="ar" aria-hidden="true">→</span></a>
-      <div class="row"><h3 data-i18n="i4">Gateway console</h3><p data-i18n="i4p">Operational view of the research gateway. Sign-in required.</p><span class="acc" data-i18n="restr">Members only</span><span class="sr-only" data-i18n="no_public_link">No public link is available.</span></div>
-      <a class="row" href="https://github.com/orgs/QuantStrategyLab/repositories"><h3 data-i18n="i_directory">Public repository directory</h3><p data-i18n="i_directory_desc">Browse the strategy, data and platform projects on GitHub.</p><span class="acc" data-i18n="pub">Public</span><span class="ar" aria-hidden="true">→</span></a>
+
+    <div class="index">
+      <div class="group-label" data-i18n="i_pub">Publications</div>
+      <a class="row" href="/QuantAdvisorResearch/"><h3 data-i18n="i_qar_site">Weekly research</h3><p data-i18n="i_qar_site_desc">Weekly research reports, archive and RSS feed.</p><span class="ar" aria-hidden="true">→</span></a>
+      <a class="row" href="https://github.com/QuantStrategyLab/QuantAdvisorResearch"><h3 data-i18n="i1">Research notes</h3><p data-i18n="i1p">Strategy reviews, evaluation methods and the reasoning behind each decision.</p><span class="ar" aria-hidden="true">→</span></a>
+      <div class="row"><h3 data-i18n="i2">Reconciliation ledger</h3><p data-i18n="i2p">Daily forward-only observation of broker records, with every unreconciled item listed.</p><span class="sr-only" data-i18n="no_public_link">No public link is available.</span></div>
+
+      <div class="group-label" data-i18n="i_code">Repositories</div>
+      <a class="row" href="https://github.com/QuantStrategyLab/QuantPlatformKit"><h3 data-i18n="i3">Platform code</h3><p data-i18n="i3p">Libraries, contracts and tests, maintained in public repositories.</p><span class="ar" aria-hidden="true">→</span></a>
+      <a class="row" href="https://github.com/QuantStrategyLab/UsEquityStrategies"><h3 data-i18n="i3b">Strategy code</h3><p data-i18n="i3bp">Public implementations of the US equity and ETF strategies.</p><span class="ar" aria-hidden="true">→</span></a>
+      <a class="row" href="https://github.com/orgs/QuantStrategyLab/repositories"><h3 data-i18n="i_directory">GitHub organization</h3><p data-i18n="i_directory_desc">Browse every public repository.</p><span class="ar" aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="w"><div class="fin">
-    <a class="mark" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="24.5" height="24.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 19h14M6 15h9M6 11h12M6 7h6" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="5" width="3" height="3" fill="var(--acc)"/></svg><span>QuantStrategyLab</span></a>
+    <a class="mark" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="24.5" height="24.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 19h14M6 15h9M6 11h12M6 7h6" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="5" width="3" height="3" fill="var(--qsl-sage)"/></svg><span>QuantStrategyLab</span></a>
     <div>
-      <p class="disc" data-i18n="f_disc">QuantStrategyLab publishes research and engineering work. Nothing on this site is investment advice, an offer, or a solicitation, and we do not publish performance figures. Strategies described here may be in research, paper trading or retired.</p>
+      <p class="disc" data-i18n="f_disc">QuantStrategyLab publishes research and engineering records only. Nothing here is investment advice, and no performance figures are published.</p>
       <div class="meta"><span data-i18n="f_meta">Research only · Not investment advice</span><span>© 2026 QuantStrategyLab</span></div>
     </div>
   </div></div>
