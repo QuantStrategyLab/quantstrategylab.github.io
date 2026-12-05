@@ -726,8 +726,8 @@ function makePreview() {
   const darkTop = margin + header + sectionHeight + sectionGap;
   sheet.fillRect(0, darkTop - 18, width, height, "#16181D");
 
-  sheet.text("QUANTSTRATEGYLAB - DIRECTION A UNIFIED STEPPED LINE", margin, margin - 10, 4, "#15181D");
-  sheet.text("FIVE SITES / 512 / 192 / 64 / 32 / 16 / LIGHT AND DARK MOCK TAB STRIPS", margin, margin + 42, 2, "#4B5563");
+  sheet.text("QUANTSTRATEGYLAB - UNIFIED STEPPED LINE", margin, margin - 10, 4, "#15181D");
+  sheet.text("THREE SITES / 512 / 192 / 64 / 32 / 16 / LIGHT AND DARK MOCK TAB STRIPS", margin, margin + 42, 2, "#4B5563");
 
   const sections = [
     { mode: "light", label: "LIGHT TAB STRIP", top: margin + header, bg: "#F3F4F6", strip: "#E9EBEF", stripActive: "#FFFFFF", labelColor: "#15181D" },
