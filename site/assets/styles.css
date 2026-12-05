@@ -482,6 +482,9 @@ footer .meta {
 }
 
 @media (max-width: 980px) {
+  /* Stacked under the heading, the side note starts at the left edge: open its tip rightwards. */
+  .section-side .tip-panel { left: 0; right: auto; }
+  .section-side .tip-panel::before { left: 12px; right: auto; }
   .hero-intro { grid-template-columns: 1fr; gap: 24px; align-items: start; }
   .hero h1 { max-width: 16ch; }
   .strata-body { grid-template-columns: 1fr; }
