@@ -74,7 +74,7 @@
     if (langButton) {
       langButton.textContent = lang === "zh-CN" ? "EN" : "中文";
       langButton.lang = lang === "zh-CN" ? "en" : "zh-CN";
-      langButton.setAttribute("aria-label", text("lang_switch"));
+      langButton.setAttribute("aria-label", text("lang_switch") + ": " + langButton.textContent);
     }
     if (themeButton) {
       themeButton.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
@@ -108,13 +108,73 @@
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () { setMenuOpen(false); });
     });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-        setMenuOpen(false);
-        menuButton.focus();
-      }
+  }
+
+  /* Notes are available on hover (CSS), keyboard focus (CSS + button state)
+     and touch (a click toggles the panel). */
+  var tipButtons = document.querySelectorAll(".tip-btn");
+
+  function tipPanel(button) {
+    var id = button.getAttribute("aria-controls");
+    return id ? document.getElementById(id) : null;
+  }
+
+  function setTip(button, panel, open) {
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    if (panel) panel.setAttribute("data-open", open ? "true" : "false");
+    if (open) {
+      button.removeAttribute("data-dismissed");
+    } else {
+      button.setAttribute("data-dismissed", "true");
+    }
+  }
+
+  function closeTips(except) {
+    tipButtons.forEach(function (button) {
+      if (button === except) return;
+      var panel = tipPanel(button);
+      if (button.getAttribute("aria-expanded") === "true") setTip(button, panel, false);
+      else if (panel) panel.setAttribute("data-open", "false");
     });
   }
+
+  tipButtons.forEach(function (button) {
+    var panel = tipPanel(button);
+    if (!panel) return;
+    button.addEventListener("click", function () {
+      var open = button.getAttribute("aria-expanded") === "true";
+      closeTips(button);
+      setTip(button, panel, !open);
+    });
+    button.addEventListener("focus", function () {
+      button.removeAttribute("data-dismissed");
+      var focusVisible = false;
+      try { focusVisible = !!(button.matches && button.matches(":focus-visible")); } catch (error) { focusVisible = false; }
+      if (focusVisible) setTip(button, panel, true);
+    });
+    button.addEventListener("blur", function () {
+      if (button.getAttribute("aria-expanded") === "true") setTip(button, panel, false);
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (target && target.closest && target.closest(".tip-wrap")) return;
+    closeTips(null);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    closeTips(null);
+    var active = document.activeElement;
+    if (active && active.classList && active.classList.contains("tip-btn")) {
+      setTip(active, tipPanel(active), false);
+    }
+    if (menuButton && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
 
   apply();
 })();
