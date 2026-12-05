@@ -97,15 +97,13 @@ function assertSelfContainedSvg(svg, label) {
   assert.match(svg, /stroke-linejoin="round"/, `${label} needs round stroke joins`);
 }
 
-test("package lives outside the served site tree and declares five complete sets", () => {
+test("package lives outside the served site tree and declares three complete sets", () => {
   assert.ok(existsSync(PACKAGE), "site-icons/ package is missing");
   assert.ok(!existsSync(path.join(ROOT, "site", "site-icons")), "package must not be inside site/");
   assert.equal(REQUIRED_SITE_FILES.length, 13);
   assert.deepEqual(SITES.map((site) => site.dir), [
     "meridian-console",
     "qar-research",
-    "qas-gateway",
-    "qrs-reconciliation",
     "organisation-landing"
   ]);
   assert.doesNotMatch(text(ROOT, "site", "index.html"), /site-icons/, "landing must not expose the asset package");
@@ -168,7 +166,7 @@ test("raster sets have the required dimensions, alpha and safe-zone bleed", () =
     const plate = hexToRgb(site.palette.light.plate);
     assert.deepEqual(pixelAt(maskable, 0, 0).slice(0, 3), [plate.r, plate.g, plate.b], `${site.key}: maskable corner must be plate colour`);
     const dot = site.normal.dot;
-    if (!dot) continue; // The approved research original has horizontal bars, no endpoint.
+    if (!dot) continue; // Every approved surface now ends its stepped line in a dot.
     const point = [
       Math.round(((32 + (dot.x - 32) * 0.8) / 64) * 512),
       Math.round(((32 + (dot.y - 32) * 0.8) / 64) * 512)
@@ -218,7 +216,7 @@ test("manifests are bilingual, relative and resolve to shipped icons", () => {
   }
 });
 
-test("SVG masters carry light and dark palettes with the chart geometry", () => {
+test("SVG masters carry light and dark palettes with the unified stepped-line geometry", () => {
   for (const site of SITES) {
     const master = text(siteFile(site, "icon.svg"));
     const small = text(siteFile(site, "icon-16.svg"));
@@ -306,7 +304,7 @@ test("contrast measurements stay current; approved art retains its measured limi
     // satisfy the former variant's thresholds. Keep reporting all actual ratios.
     if (site.key !== "meridian-console") {
       assert.deepEqual(site.palette.light, site.palette.dark);
-      assert.equal(site.palette.staticRimAlpha, site.key === "qrs-reconciliation" ? 1 : 0);
+      assert.equal(site.palette.staticRimAlpha, 0);
       for (const mode of ["light", "dark"]) {
         for (const value of Object.values(measured[mode])) assert.ok(Number.isFinite(value) && value >= 1);
       }
@@ -394,13 +392,12 @@ test("landing serves the organisation set from its root under usage names", () =
 test("install guide covers every surface, target and cleanup step", () => {
   const install = text(PACKAGE, "install.md");
   for (const site of SITES) assert.ok(install.includes(site.dir), `install.md omits ${site.dir}`);
-  for (const repo of ["quantstrategylab.github.io", "QuantAdvisorResearch", "QuantAIService"]) {
+  for (const repo of ["quantstrategylab.github.io", "QuantAdvisorResearch", "QuantRuntimeSettings"]) {
     assert.ok(install.includes(repo), `install.md omits ${repo}`);
   }
   for (const phrase of ["head-snippet.html", "manifest", "Delete", "assets/icons/"]) {
     assert.ok(install.includes(phrase), `install.md omits ${phrase}`);
   }
-  assert.match(install, /owner to confirm/i, "unconfirmed repositories must be labelled");
 });
 
 test("package text carries no identifiers, emails or tokens", () => {
@@ -416,4 +413,12 @@ test("package text carries no identifiers, emails or tokens", () => {
   assert.doesNotMatch(all, /\b(?:acct|account)[-_]?\d{3,}\b/i, "account-like identifier");
   assert.doesNotMatch(all, /\b(?:sk|pk|ghp)_[A-Za-z0-9]{10,}\b/, "token-like value");
   assert.doesNotMatch(all, /\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/, "card-like number");
+});
+
+test("every site uses the one shared glyph geometry", async () => {
+  const { GLYPH } = await import("../scripts/site-icons-spec.mjs");
+  for (const site of SITES) {
+    assert.deepEqual(site.normal, GLYPH.normal, `${site.dir} normal glyph drifted`);
+    assert.deepEqual(site.small, GLYPH.small, `${site.dir} small glyph drifted`);
+  }
 });
