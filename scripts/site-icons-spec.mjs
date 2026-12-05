@@ -31,6 +31,24 @@ export const PACKAGE_TEXT_FILES = [
 export const NORMAL_PLATE = { x: 1, y: 1, w: 62, h: 62, rx: 14 };
 export const SMALL_PLATE = { x: 0.75, y: 0.75, w: 14.5, h: 14.5, rx: 3.5 };
 
+// The one stepped-line glyph every site shares. Sites differ only in palette.
+export const GLYPH = Object.freeze({
+  normal: {
+    baseline: { points: [[14, 50], [50, 50]], width: 4, role: "baseline" },
+    strokes: [
+      { points: [[14, 42], [24, 42], [24, 33], [35, 33], [35, 24], [50, 24]], width: 5, role: "glyph" }
+    ],
+    dot: { x: 50, y: 24, r: 4, role: "accent" }
+  },
+  small: {
+    baseline: { points: [[3.5, 12.5], [12.5, 12.5]], width: 1, role: "baseline" },
+    strokes: [
+      { points: [[3.5, 10.5], [6, 10.5], [6, 8.25], [8.75, 8.25], [8.75, 6], [12.5, 6]], width: 1.25, role: "glyph" }
+    ],
+    dot: { x: 12.5, y: 6, r: 1, role: "accent" }
+  }
+});
+
 export const SITES = [
   {
     key: "meridian-console",
@@ -71,20 +89,8 @@ export const SITES = [
       themeColor: "#2563EB",
       backgroundColor: "#F3F4F6"
     },
-    normal: {
-      baseline: { points: [[14, 50], [50, 50]], width: 4, role: "baseline" },
-      strokes: [
-        { points: [[14, 42], [24, 42], [24, 33], [35, 33], [35, 24], [50, 24]], width: 5, role: "glyph" }
-      ],
-      dot: { x: 50, y: 24, r: 4, role: "accent" }
-    },
-    small: {
-      baseline: { points: [[3.5, 12.5], [12.5, 12.5]], width: 1, role: "baseline" },
-      strokes: [
-        { points: [[3.5, 10.5], [6, 10.5], [6, 8.25], [8.75, 8.25], [8.75, 6], [12.5, 6]], width: 1.25, role: "glyph" }
-      ],
-      dot: { x: 12.5, y: 6, r: 1, role: "accent" }
-    },
+    normal: GLYPH.normal,
+    small: GLYPH.small,
     caveats: "The white stroke and bone end dot hold up on both tab colours; the pale baseline is decorative."
   },
   {
@@ -128,20 +134,8 @@ export const SITES = [
     },
     plate: { x: 0, y: 0, w: 64, h: 64, rx: 14 },
     borderWidth: 0,
-    normal: {
-      baseline: { points: [[14, 50], [50, 50]], width: 4, role: "baseline" },
-      strokes: [
-        { points: [[14, 42], [24, 42], [24, 33], [35, 33], [35, 24], [50, 24]], width: 5, role: "glyph" }
-      ],
-      dot: { x: 50, y: 24, r: 4, role: "accent" }
-    },
-    small: {
-      baseline: { points: [[3.5, 12.5], [12.5, 12.5]], width: 1, role: "baseline" },
-      strokes: [
-        { points: [[3.5, 10.5], [6, 10.5], [6, 8.25], [8.75, 8.25], [8.75, 6], [12.5, 6]], width: 1.25, role: "glyph" }
-      ],
-      dot: { x: 12.5, y: 6, r: 1, role: "accent" }
-    },
+    normal: GLYPH.normal,
+    small: GLYPH.small,
     caveats: "The approved stepped line is fixed in both colour schemes. Contrast measurements are reported without adding unapproved rims."
   },
   {
@@ -185,20 +179,8 @@ export const SITES = [
     },
     plate: { x: 0, y: 0, w: 64, h: 64, rx: 14 },
     borderWidth: 0,
-    normal: {
-      baseline: { points: [[14, 50], [50, 50]], width: 4, role: "baseline" },
-      strokes: [
-        { points: [[14, 42], [24, 42], [24, 33], [35, 33], [35, 24], [50, 24]], width: 5, role: "glyph" }
-      ],
-      dot: { x: 50, y: 24, r: 4, role: "accent" }
-    },
-    small: {
-      baseline: { points: [[3.5, 12.5], [12.5, 12.5]], width: 1, role: "baseline" },
-      strokes: [
-        { points: [[3.5, 10.5], [6, 10.5], [6, 8.25], [8.75, 8.25], [8.75, 6], [12.5, 6]], width: 1.25, role: "glyph" }
-      ],
-      dot: { x: 12.5, y: 6, r: 1, role: "accent" }
-    },
+    normal: GLYPH.normal,
+    small: GLYPH.small,
     caveats: "The approved stepped line is fixed in both colour schemes. Contrast measurements are reported without adding unapproved rims."
   }
 ];

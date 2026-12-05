@@ -414,3 +414,11 @@ test("package text carries no identifiers, emails or tokens", () => {
   assert.doesNotMatch(all, /\b(?:sk|pk|ghp)_[A-Za-z0-9]{10,}\b/, "token-like value");
   assert.doesNotMatch(all, /\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/, "card-like number");
 });
+
+test("every site uses the one shared glyph geometry", async () => {
+  const { GLYPH } = await import("../scripts/site-icons-spec.mjs");
+  for (const site of SITES) {
+    assert.deepEqual(site.normal, GLYPH.normal, `${site.dir} normal glyph drifted`);
+    assert.deepEqual(site.small, GLYPH.small, `${site.dir} small glyph drifted`);
+  }
+});
