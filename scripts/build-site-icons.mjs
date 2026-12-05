@@ -1,4 +1,4 @@
-// Deterministic, dependency-free builder for the Direction A "Chart series" icon package.
+// Deterministic, dependency-free builder for the Direction A "Unified stepped line" icon package.
 // Run with `node scripts/build-site-icons.mjs` (also wired as npm pretest).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
@@ -526,7 +526,7 @@ function snippetFor(site) {
   const iconLinks = landing
     ? `${icoLink}\n<link rel="icon" href="${svgPath}" type="image/svg+xml">`
     : `<link rel="icon" href="${svgPath}" type="image/svg+xml">\n${icoLink}`;
-  return `<!-- ${site.englishName} — Direction A "Chart series" icons.
+  return `<!-- ${site.englishName} — Direction A "Unified stepped line" icons.
      en: ${site.englishName}
      zh-CN: ${site.chineseName}
      Replace the existing favicon and manifest links with this block; keep exactly one manifest link. -->
@@ -542,7 +542,7 @@ function conceptFor(site) {
   const contrast = contrastForSite(site);
   const palette = site.palette.light;
   const dark = site.palette.dark;
-  return `DIRECTION A — CHART SERIES
+  return `DIRECTION A — UNIFIED STEPPED LINE
 Site: ${site.title}
 English name: ${site.englishName}
 Chinese name: ${site.chineseName}
@@ -550,7 +550,7 @@ Chinese name: ${site.chineseName}
 Palette (light media): plate ${palette.plate}; glyph ${palette.glyph}; accent ${palette.accent}; secondary ${palette.accent2}; baseline ${palette.baseline}; rim ${palette.rim.color} @ ${palette.rim.alpha}
 Palette (dark media):  plate ${dark.plate}; glyph ${dark.glyph}; accent ${dark.accent}; secondary ${dark.accent2}; baseline ${dark.baseline}; rim ${dark.rim.color} @ ${dark.rim.alpha}
 
-Geometry: rx14 plate in a 64-unit box, 5 px round strokes, one end dot, one baseline. The 16 px file uses a simplified rx3.5 plate and a 1.4–1.8 px stroke.
+Geometry: rx14 plate in a 64-unit box, 5 px round strokes, one end dot, one baseline. The 16 px file uses a simplified rx3.5 plate and 1–1.25 px strokes.
 
 Contrast (WCAG 2.1, measured by scripts/build-site-icons.mjs):
   light: glyph/plate ${contrast.light.glyphOnPlate}:1; dot/plate ${contrast.light.dotOnPlate}:1; baseline/plate ${contrast.light.baselineOnPlate}:1; plate vs light tab ${contrast.light.plateOnTabLight}:1; rim vs light tab ${contrast.light.rimOnTabLight}:1
@@ -726,7 +726,7 @@ function makePreview() {
   const darkTop = margin + header + sectionHeight + sectionGap;
   sheet.fillRect(0, darkTop - 18, width, height, "#16181D");
 
-  sheet.text("QUANTSTRATEGYLAB - DIRECTION A CHART SERIES", margin, margin - 10, 4, "#15181D");
+  sheet.text("QUANTSTRATEGYLAB - DIRECTION A UNIFIED STEPPED LINE", margin, margin - 10, 4, "#15181D");
   sheet.text("FIVE SITES / 512 / 192 / 64 / 32 / 16 / LIGHT AND DARK MOCK TAB STRIPS", margin, margin + 42, 2, "#4B5563");
 
   const sections = [
@@ -773,7 +773,7 @@ function makePreview() {
     });
   }
 
-  sheet.text("STATIC PNG SETS PRESERVE THE APPROVED DIRECTION A PALETTES AND BORDERS.", margin, height - 38, 2, "#6B7280");
+  sheet.text("STATIC PNG SETS PRESERVE THE APPROVED UNIFIED STEPPED-LINE PALETTES AND BORDERS.", margin, height - 38, 2, "#6B7280");
   return { width, height, rgba: sheet.data };
 }
 
@@ -803,7 +803,7 @@ function assertPng(buffer, width, height, label) {
 function main() {
   const contrast = {
     direction: "A",
-    directionTitle: "Chart series",
+    directionTitle: "Unified stepped line",
     thresholds: CONTRAST_THRESHOLDS,
     sites: {}
   };

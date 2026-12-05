@@ -1,6 +1,6 @@
 {
   "direction": "A",
-  "directionTitle": "Chart series",
+  "directionTitle": "Unified stepped line",
   "thresholds": {
     "glyphOnPlate": 3,
     "dotOnPlate": 3,

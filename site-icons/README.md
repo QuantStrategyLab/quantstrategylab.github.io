@@ -1,18 +1,18 @@
-# Direction A — Chart series icon set
+# Direction A — Unified stepped line icon set
 
 Production icon package for the five QuantStrategyLab surfaces. This folder is
 **not** served by the organisation landing build: the Pages workflow uploads
 `site/` only, so nothing here can leak into the public site by accident.
 
-The set follows direction A, "Chart series".
+The set follows direction A, "Unified stepped line".
 
 ## Shared vocabulary
 
-Every mark uses the same chart grammar:
+Every mark uses the same stepped-line glyph:
 
 - 64-unit box, rounded plate `rx14` (the reconciliation original uses its own ink-bordered plate);
-- round `5 px` strokes (`stroke-linecap` / `stroke-linejoin` = `round`);
-- an end dot except on the approved horizontal research bars;
+- one stepped polyline in round `5 px` strokes (`stroke-linecap` / `stroke-linejoin` = `round`);
+- the polyline ends in an end dot;
 - one baseline stroke;
 - fixed approved colours in both schemes for research, gateway, reconciliation and landing; the console keeps its existing media branches;
 - no text, no external references, no runtime network calls.
@@ -22,9 +22,9 @@ Every mark uses the same chart grammar:
 | Folder | Surface | Plate | Line / glyph | Accent |
 | --- | --- | --- | --- | --- |
 | `meridian-console/` | Meridian console | `#2563EB` | `#FFFFFF` | bone dot `#E6E4DE`, pale baseline `#93C5FD` |
-| `qar-research/` | QAR research desk | `#1D3F66` | white horizontal bars | short teal bar `#4FB3A7` |
-| `qas-gateway/` | AI gateway | `#FF7A1A` | near-black posts and request line | near-black dot |
-| `qrs-reconciliation/` | Reconciliation ledger | paper `#EDE5D3` | symmetric ink chevron | matched green dot `#2C5A39` |
+| `qar-research/` | QAR research desk | `#1D3F66` | white stepped line | teal end dot `#4FB3A7`, pale-blue baseline `#9DBBE0` |
+| `qas-gateway/` | AI gateway | `#FF7A1A` | near-black stepped line | near-black dot, light-orange baseline `#FFD2AE` |
+| `qrs-reconciliation/` | Reconciliation ledger | paper `#EDE5D3` | ink stepped line | matched green dot `#2C5A39`, amber baseline `#9A6410` |
 | `organisation-landing/` | Org landing | green `#22483E` | bone stepped line and dot `#F5F4EF` | mint baseline `#8EB8A8` |
 
 `contrast.json` records every measured ratio, including limitations of the approved
@@ -32,8 +32,9 @@ originals. The former variant's 3:1 plate/rim threshold is not met by every orig
 on every tab background. The approved art is preserved without added rims or palette
 changes. Console contrast thresholds remain unchanged.
 
-The four originals in `scripts/approved-direction-a.json` are copied from the
-owner-approved direction A thumbnail source. Master SVGs add accessibility metadata
+The five masters share the unified stepped line; four literal originals live in
+`scripts/approved-direction-a.json` and the console master is generated from the same
+geometry with its light/dark media branches. Master SVGs add accessibility metadata
 only. Small icons scale the same art; maskable and Apple icons retain the existing
 full-bleed, 80% safe-zone adaptation.
 
