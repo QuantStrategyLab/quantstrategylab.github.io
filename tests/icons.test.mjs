@@ -379,8 +379,8 @@ test("landing serves the organisation set from its root under usage names", () =
   assert.match(html, /<link rel="icon" href="\/landing-light\.svg" type="image\/svg\+xml">/);
   assert.match(html, /<link rel="apple-touch-icon" href="\/landing-light-apple-touch-180\.png">/);
   assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/);
-  assert.match(html, /<meta name="theme-color" content="#E6E4DE" media="\(prefers-color-scheme: light\)">/);
-  assert.match(html, /<meta name="theme-color" content="#15181D" media="\(prefers-color-scheme: dark\)">/);
+  assert.match(html, /<meta name="theme-color" content="#F8F9FB" media="\(prefers-color-scheme: light\)">/);
+  assert.match(html, /<meta name="theme-color" content="#15161F" media="\(prefers-color-scheme: dark\)">/);
   assert.doesNotMatch(html, /#2F6FED|>QSL<\/text>/, "old favicon identity must be gone");
   assert.doesNotMatch(html, /href="assets\/(favicon|icons)/, "landing must not keep the pre-usage asset layout");
 
