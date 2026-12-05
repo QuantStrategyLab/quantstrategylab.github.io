@@ -57,6 +57,18 @@
       l3c1: "Reconciliation",
       l3c2: "Fuse isolation",
       l3c3: "Assumption drift",
+      st_outside: "outside the system",
+      slots_aria: "A 70 percent, B 30 percent, C and D unallocated.",
+      d0_1: "The owner sets the amount; the system never reads it.",
+      d0_2: "It is held separately and is never used to cover a strategy loss.",
+      d1_1: "C stays unallocated.",
+      d1_2: "D needs a separate admission decision.",
+      d1_3: "The risk level changes the exposure λ only, never the four-slot structure.",
+      d2_1: "Conclusions update each quarter, not on short-term noise.",
+      d2_2: "Suggestions go to an approval step; a person decides.",
+      d3_1: "Reconciliation checks positions and fills against the broker record each day.",
+      d3_2: "Fuse isolation sets a failing component apart from the rest.",
+      d3_3: "Assumption drift raises a flag when a strategy premise stops holding.",
 
       rk_title: "Three risk tiers, one signal — only λ differs.",
       rk_lede:
@@ -68,6 +80,16 @@
       growth: "Growth",
       growth_p: "Full exposure in exchange for a deeper drawdown.",
       lam_label: "Exposure λ",
+      alloc_portfolio: "In the portfolio",
+      alloc_tbills: "Short-term Treasuries",
+      alloc_note:
+        "The bars show the model split for each risk level, not an individual portfolio. Any part not in the portfolio sits in short-term Treasuries.",
+      alloc_aria_1:
+        "Conservative model: 35 percent in the portfolio and 65 percent in short-term Treasuries.",
+      alloc_aria_2:
+        "Balanced model: 65 percent in the portfolio and 35 percent in short-term Treasuries.",
+      alloc_aria_3:
+        "Growth model: 100 percent in the portfolio, with no short-term Treasuries.",
       formula_label: "Sizing rule",
       formula: "λ × portfolio + (1 − λ) × SHY",
       formula_note:
@@ -164,6 +186,18 @@
       l3c1: "对账",
       l3c2: "熔断隔离",
       l3c3: "假设失效雷达",
+      st_outside: "不进入系统",
+      slots_aria: "A 占七成，B 占三成，C 与 D 未分配。",
+      d0_1: "金额由使用者自己定，系统不读取。",
+      d0_2: "与系统分开存放，不用于补策略亏损。",
+      d1_1: "C 恒为未分配。",
+      d1_2: "D 需单独准入。",
+      d1_3: "风险档只改暴露 λ，不改四槽结构。",
+      d2_1: "结论按季度更新，不追逐短期波动。",
+      d2_2: "建议进入审批，由人决定是否采纳。",
+      d3_1: "对账每天把持仓与成交和券商记录核对。",
+      d3_2: "熔断隔离把出问题的部分单独隔开。",
+      d3_3: "策略依赖的前提不再成立时发出提醒。",
 
       rk_title: "三个风险档，信号相同，只有 λ 不同",
       rk_lede:
@@ -175,6 +209,13 @@
       growth: "进取",
       growth_p: "用更深的回撤换取完整敞口。",
       lam_label: "暴露 λ",
+      alloc_portfolio: "投入组合",
+      alloc_tbills: "短期美债",
+      alloc_note:
+        "柱子表示各风险档的模型分配，不代表任何个人组合；未投入组合的部分持有短期美债。",
+      alloc_aria_1: "保守档模型：组合与短期美债按 35 比 65 分配。",
+      alloc_aria_2: "平衡档模型：组合与短期美债按 65 比 35 分配。",
+      alloc_aria_3: "进取档模型：全部投入组合，不持有短期美债。",
       formula_label: "仓位公式",
       formula: "λ × 组合 + (1 − λ) × SHY",
       formula_note:
