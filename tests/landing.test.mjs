@@ -294,3 +294,64 @@ test("notes expose keyboard and touch state, not hover only", () => {
   assert.match(appJs, /event\.key !== "Escape"/);
   assert.doesNotMatch(html, /toggle\.js/);
 });
+
+test("architecture strata exposes four layer rows and one selected detail", () => {
+  const buttons = [...html.matchAll(/<button\b[^>]*class="st [^"]*"[^>]*>/g)].map((match) => match[0]);
+  assert.equal(buttons.length, 4, "expected one row per architecture layer");
+  assert.deepEqual(
+    buttons.map((button) => /data-layer="([0-3])"/.exec(button)?.[1]),
+    ["3", "2", "1", "0"],
+    "strata rows must run from Layer 3 down to Layer 0"
+  );
+  for (const button of buttons) {
+    assert.match(button, /aria-controls="layer-detail"/);
+    assert.match(button, /aria-pressed="(?:true|false)"/);
+  }
+  assert.equal(
+    buttons.filter((button) => /aria-pressed="true"/.test(button)).length,
+    1,
+    "exactly one strata row is selected"
+  );
+  assert.match(buttons[2], /aria-pressed="true"/, "Layer 1 is the default selection");
+  assert.match(html, /id="layer-detail"[^>]*aria-live="polite"/);
+  assert.match(appJs, /LAYER_CONTENT/);
+  assert.match(appJs, /data-layer/);
+  assert.match(appJs, /renderLayer\(\)/);
+});
+
+test("risk cards allocate the model by lambda and each bar totals 100", () => {
+  const cards = [...html.matchAll(/<article class="risk-card risk-[123]">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 3, "expected a card per risk tier");
+  const expected = [
+    { lambda: "0.35", parts: [35, 65] },
+    { lambda: "0.65", parts: [65, 35] },
+    { lambda: "1.00", parts: [100] }
+  ];
+  cards.forEach((card, index) => {
+    const body = card[1];
+    const parts = [...body.matchAll(/class="alloc-seg alloc-[vs]" style="flex:(\d+)"/g)].map((match) => Number(match[1]));
+    assert.deepEqual(parts, expected[index].parts, `risk card ${index + 1} allocation segments`);
+    assert.equal(parts.reduce((sum, value) => sum + value, 0), 100, `risk card ${index + 1} must total 100`);
+    const printed = [...body.matchAll(/class="alloc-pct">(\d+)%</g)].map((match) => Number(match[1]));
+    assert.deepEqual(printed, parts, `risk card ${index + 1} printed shares must match its segments`);
+    assert.match(body, new RegExp(`class="lambda-value">${expected[index].lambda.replace(".", "\\.")}<`));
+    assert.match(body, /data-i18n-aria="alloc_aria_[123]"/);
+  });
+  assert.match(html, /data-i18n="alloc_note"/);
+  assert.match(html, /data-i18n="alloc_portfolio"/);
+  assert.match(html, /data-i18n="alloc_tbills"/);
+});
+
+test("section header side copy starts at the heading top and stacks when narrow", () => {
+  const head = css.match(/\.section-head\s*\{([^}]*)\}/);
+  assert.ok(head, "missing .section-head rule");
+  assert.match(head[1], /align-items:\s*start/, "side copy must align to the top of the heading");
+  assert.doesNotMatch(head[1], /align-items:\s*end/, "side copy must not sit on the heading baseline");
+  const side = css.match(/\.section-side\s*\{([^}]*)\}/);
+  assert.ok(side, "missing .section-side rule");
+  assert.match(side[1], /padding-top:\s*[1-9]/, "side copy needs a small optical top offset");
+  const narrow = css.slice(css.indexOf("@media (max-width: 980px)"));
+  const narrowBlock = narrow.slice(0, narrow.indexOf("@media (max-width: 760px)"));
+  assert.match(narrowBlock, /\.section-head\s*\{[^}]*grid-template-columns:\s*1fr/s, "section header must stack when narrow");
+  assert.match(narrowBlock, /\.section-side\s*\{[^}]*padding-top:\s*0/s, "stacked side copy must not keep the top offset");
+});

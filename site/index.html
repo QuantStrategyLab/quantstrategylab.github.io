@@ -62,17 +62,19 @@
 <main class="w">
 
   <section class="hero" id="architecture" aria-labelledby="hero-title">
-    <div class="hero-copy">
+    <div class="hero-intro">
       <h1 id="hero-title" data-i18n="h_title">A personal quant system with its rules and code in the open.</h1>
-      <p class="lede" data-i18n="h_lede">A personal quant system: four capital layers, three risk tiers and one shared signal, with the rules, code and limits in the open.</p>
-      <div class="cta">
-        <a class="btn" href="#index"><span data-i18n="h_cta1">Read the research publications</span><span aria-hidden="true">→</span></a>
-        <a class="lnk" href="https://github.com/QuantStrategyLab" data-i18n="h_cta2">View the open-source repositories</a>
+      <div class="hero-side">
+        <p class="lede" data-i18n="h_lede">A personal quant system: four capital layers, three risk tiers and one shared signal, with the rules, code and limits in the open.</p>
+        <div class="cta">
+          <a class="btn" href="#index"><span data-i18n="h_cta1">Read the research publications</span><span aria-hidden="true">→</span></a>
+          <a class="lnk" href="https://github.com/QuantStrategyLab" data-i18n="h_cta2">View the open-source repositories</a>
+        </div>
       </div>
     </div>
 
-    <figure class="arch" aria-labelledby="arch-label">
-      <figcaption class="arch-head" id="arch-label">
+    <figure class="strata" aria-labelledby="arch-label">
+      <figcaption class="strata-head" id="arch-label">
         <span class="fig-label" data-i18n="fig_label">The system has four layers</span>
         <span class="tip-wrap">
           <button type="button" class="tip-btn" aria-label="Read the architecture note" aria-expanded="false" aria-describedby="arch-tip" aria-controls="arch-tip" data-i18n-aria="tip_arch">i</button>
@@ -81,35 +83,41 @@
           </span>
         </span>
       </figcaption>
-      <ol class="layers">
-        <li class="layer layer-0">
-          <span class="layer-n">Layer 0</span>
-          <span class="layer-title" data-i18n="l0">Emergency reserve, permanently isolated</span>
-          <p data-i18n="l0p">Living emergency cash and money-market funds stay outside the system, out of the allocation denominator, and never top up strategy losses.</p>
-        </li>
-        <li class="layer layer-1">
-          <span class="layer-n">Layer 1</span>
-          <span class="layer-title" data-i18n="l1">Fixed four slots</span>
-          <p data-i18n="l1p">The denominator is investable NAV after Layer 0; the four slot weights come from fixed rules.</p>
-          <div class="slot-bar" role="img" aria-label="A 70% / B 30%"><span class="slot-a">A 70%</span><span class="slot-b">B 30%</span></div>
-          <p class="slot-note"><span data-i18n="l1_c">C</span> <span data-i18n="l1_always">always</span> 0% <span class="dot">·</span> <span data-i18n="l1_d">D</span> <span data-i18n="l1_need">requires separate admission</span></p>
-        </li>
-        <li class="layer layer-2">
-          <span class="layer-n">Layer 2</span>
-          <span class="layer-title" data-i18n="l2">Quarterly Bayesian alerts</span>
-          <p data-i18n="l2p">Bucket posteriors update quarterly by source; alerts and de-risking advice only — signal parameters never change.</p>
-        </li>
-        <li class="layer layer-3">
-          <span class="layer-n">Layer 3</span>
-          <span class="layer-title" data-i18n="l3">Three AI sentinels</span>
-          <p data-i18n="l3p">Three fixed read-only checks: reconciliation, circuit-breaker isolation and assumption-drift radar.</p>
-          <div class="chips">
-            <span class="chip" data-i18n="l3c1">Reconciliation</span>
-            <span class="chip" data-i18n="l3c2">Fuse isolation</span>
-            <span class="chip" data-i18n="l3c3">Assumption drift</span>
-          </div>
-        </li>
-      </ol>
+      <div class="strata-body">
+        <div class="stack">
+          <button type="button" class="st st-3" data-layer="3" aria-pressed="false" aria-controls="layer-detail">
+            <span class="ln">Layer 3</span>
+            <span class="st-title" data-i18n="l3">Three AI sentinels</span>
+            <span class="eyes"><span class="eye" data-i18n="l3c1">Reconciliation</span><span class="eye" data-i18n="l3c2">Fuse isolation</span><span class="eye" data-i18n="l3c3">Assumption drift</span></span>
+          </button>
+          <div class="watch" aria-hidden="true"><span></span><span></span><span></span></div>
+          <button type="button" class="st st-2" data-layer="2" aria-pressed="false" aria-controls="layer-detail">
+            <span class="ln">Layer 2</span>
+            <span class="st-title" data-i18n="l2">Quarterly Bayesian alerts</span>
+            <span class="ticks"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></span>
+          </button>
+          <button type="button" class="st st-1 on" data-layer="1" aria-pressed="true" aria-controls="layer-detail">
+            <span class="ln">Layer 1</span>
+            <span class="st-title" data-i18n="l1">Fixed four slots</span>
+            <span class="slots4" role="img" aria-label="A 70 percent, B 30 percent, C and D unallocated" data-i18n-aria="slots_aria"><span class="sa">A 70%</span><span class="sb">B 30%</span><span class="sc">C</span><span class="sc">D</span></span>
+          </button>
+          <button type="button" class="st st-0" data-layer="0" aria-pressed="false" aria-controls="layer-detail">
+            <span class="ln">Layer 0</span>
+            <span class="st-title" data-i18n="l0">Emergency reserve, permanently isolated</span>
+            <span class="fence2" data-i18n="st_outside">outside the system</span>
+          </button>
+        </div>
+        <div class="detail" id="layer-detail" aria-live="polite">
+          <span class="ln" id="detail-ln">Layer 1</span>
+          <p class="detail-title" id="detail-title" data-i18n="l1">Fixed four slots</p>
+          <p class="detail-copy" id="detail-copy" data-i18n="l1p">The denominator is investable NAV after Layer 0; the four slot weights come from fixed rules.</p>
+          <ul class="detail-list" id="detail-list">
+            <li data-i18n="d1_1">C stays unallocated.</li>
+            <li data-i18n="d1_2">D needs a separate admission decision.</li>
+            <li data-i18n="d1_3">The risk level changes the exposure λ only, never the four-slot structure.</li>
+          </ul>
+        </div>
+      </div>
     </figure>
   </section>
 
@@ -126,31 +134,41 @@
     <div class="risk-grid">
       <article class="risk-card risk-1">
         <h3 data-i18n="cons">Conservative</h3>
+        <div class="alloc-bar" role="img" aria-label="Conservative model: 35 percent in the portfolio and 65 percent in short-term Treasuries" data-i18n-aria="alloc_aria_1">
+          <span class="alloc-seg alloc-v" style="flex:35"><span class="alloc-pct">35%</span><span class="alloc-label" data-i18n="alloc_portfolio">In the portfolio</span></span>
+          <span class="alloc-seg alloc-s" style="flex:65"><span class="alloc-pct">65%</span><span class="alloc-label" data-i18n="alloc_tbills">Short-term Treasuries</span></span>
+        </div>
         <p class="budget-value">15<span class="unit">%</span></p>
         <p class="budget-label" data-i18n="budget_label">Drawdown budget</p>
         <p data-i18n="cons_p">The widest buffer, for capital that cannot take a drawdown.</p>
         <div class="lambda"><span class="label" data-i18n="lam_label">Exposure λ</span><span class="lambda-value">0.35</span></div>
-        <div class="meter" aria-hidden="true"><span class="meter-035"></span></div>
       </article>
 
       <article class="risk-card risk-2">
         <h3 data-i18n="bal">Balanced</h3>
+        <div class="alloc-bar" role="img" aria-label="Balanced model: 65 percent in the portfolio and 35 percent in short-term Treasuries" data-i18n-aria="alloc_aria_2">
+          <span class="alloc-seg alloc-v" style="flex:65"><span class="alloc-pct">65%</span><span class="alloc-label" data-i18n="alloc_portfolio">In the portfolio</span></span>
+          <span class="alloc-seg alloc-s" style="flex:35"><span class="alloc-pct">35%</span><span class="alloc-label" data-i18n="alloc_tbills">Short-term Treasuries</span></span>
+        </div>
         <p class="budget-value">30<span class="unit">%</span></p>
         <p class="budget-label" data-i18n="budget_label">Drawdown budget</p>
         <p data-i18n="bal_p">A middle setting between long-horizon compounding and drawdown control.</p>
         <div class="lambda"><span class="label" data-i18n="lam_label">Exposure λ</span><span class="lambda-value">0.65</span></div>
-        <div class="meter" aria-hidden="true"><span class="meter-065"></span></div>
       </article>
 
       <article class="risk-card risk-3">
         <h3 data-i18n="growth">Growth</h3>
+        <div class="alloc-bar" role="img" aria-label="Growth model: 100 percent in the portfolio, with no short-term Treasuries" data-i18n-aria="alloc_aria_3">
+          <span class="alloc-seg alloc-v" style="flex:100"><span class="alloc-pct">100%</span><span class="alloc-label" data-i18n="alloc_portfolio">In the portfolio</span></span>
+        </div>
         <p class="budget-value">50<span class="unit">%</span></p>
         <p class="budget-label" data-i18n="budget_label">Drawdown budget</p>
         <p data-i18n="growth_p">Full exposure in exchange for a deeper drawdown.</p>
         <div class="lambda"><span class="label" data-i18n="lam_label">Exposure λ</span><span class="lambda-value">1.00</span></div>
-        <div class="meter" aria-hidden="true"><span class="meter-100"></span></div>
       </article>
     </div>
+
+    <p class="alloc-note" data-i18n="alloc_note">The bars show the model split for each risk level, not an individual portfolio. Any part not in the portfolio sits in short-term Treasuries.</p>
 
     <div class="formula-band">
       <span class="label" data-i18n="formula_label">Sizing rule</span>

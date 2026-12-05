@@ -44,6 +44,50 @@
     return typeof table[key] === "string" ? table[key] : "";
   }
 
+  /* The architecture strata: each row shows one layer, the panel repeats the
+     selected layer in full. Default is Layer 1, the fixed four slots. */
+  var layerButtons = document.querySelectorAll(".st");
+  var detailLine = document.getElementById("detail-ln");
+  var detailTitle = document.getElementById("detail-title");
+  var detailCopy = document.getElementById("detail-copy");
+  var detailList = document.getElementById("detail-list");
+  var activeLayer = "1";
+  var LAYER_CONTENT = {
+    "0": { title: "l0", copy: "l0p", items: ["d0_1", "d0_2"] },
+    "1": { title: "l1", copy: "l1p", items: ["d1_1", "d1_2", "d1_3"] },
+    "2": { title: "l2", copy: "l2p", items: ["d2_1", "d2_2"] },
+    "3": { title: "l3", copy: "l3p", items: ["d3_1", "d3_2", "d3_3"] }
+  };
+
+  function renderLayer() {
+    var content = LAYER_CONTENT[activeLayer];
+    if (!content) return;
+    if (detailLine) detailLine.textContent = "Layer " + activeLayer;
+    if (detailTitle) detailTitle.textContent = text(content.title);
+    if (detailCopy) detailCopy.textContent = text(content.copy);
+    if (detailList) {
+      while (detailList.firstChild) detailList.removeChild(detailList.firstChild);
+      content.items.forEach(function (key) {
+        var item = document.createElement("li");
+        item.textContent = text(key);
+        detailList.appendChild(item);
+      });
+    }
+    layerButtons.forEach(function (button) {
+      var selected = button.getAttribute("data-layer") === activeLayer;
+      button.setAttribute("aria-pressed", selected ? "true" : "false");
+      if (selected) button.classList.add("on");
+      else button.classList.remove("on");
+    });
+  }
+
+  layerButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeLayer = button.getAttribute("data-layer");
+      renderLayer();
+    });
+  });
+
   function setMenuOpen(open) {
     if (!menuButton || !nav) return;
     nav.setAttribute("data-open", open ? "true" : "false");
@@ -83,6 +127,7 @@
     if (menuButton) {
       setMenuOpen(menuButton.getAttribute("aria-expanded") === "true");
     }
+    renderLayer();
   }
 
   if (langButton) {
