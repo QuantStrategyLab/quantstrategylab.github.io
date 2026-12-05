@@ -1,6 +1,6 @@
-# INSTALL — Direction A "Chart series" icons
+# INSTALL — Direction A "Unified stepped line" icons
 
-This package is the single source of truth for the five QuantStrategyLab icon
+This package is the single source of truth for the three QuantStrategyLab icon
 sets. Copy one folder per site; do not hand-edit the generated files. Rebuild
 with `npm run build:icons`.
 
@@ -9,10 +9,8 @@ with `npm run build:icons`.
 | Package folder | Surface | Target repository | Destination in that repo | Status |
 | --- | --- | --- | --- | --- |
 | `organisation-landing/` | Organisation landing | `quantstrategylab.github.io` | `site/assets/favicon.svg` + `site/assets/icons/` | **Applied in this PR** |
-| `meridian-console/` | Meridian console | Console web repo — owner to confirm slug | Served static directory + `assets/icons/` | Copy pending |
+| `meridian-console/` | Meridian console | `QuantRuntimeSettings` (`web/strategy-switch-console/frontend/public/`) | Served static directory + `assets/icons/` | Copy pending |
 | `qar-research/` | QAR research desk | `QuantAdvisorResearch` | The site's served static dir + `assets/icons/` | Copy pending |
-| `qas-gateway/` | AI gateway | `QuantAIService` | Frontend static dir + `assets/icons/` | Copy pending; static route TBC |
-| `qrs-reconciliation/` | Reconciliation ledger | Reconciliation web repo — owner to confirm slug | Served static directory + `assets/icons/` | Copy pending |
 
 Do not guess a repository or route that is not listed above. The two "owner to
 confirm" rows are deliberate: the slug and asset root must be read from the
@@ -63,7 +61,7 @@ not pinned to `/`; keep the target app's own values when merging.
 
 This PR changed the landing in place:
 
-- replaced `site/assets/favicon.svg` with the Direction A stepped equity master
+- replaced `site/assets/favicon.svg` with the Direction A unified stepped-line master
   (light/dark media branches, no text);
 - added `site/assets/icons/favicon.ico`, `apple-touch-icon.png`,
   `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and
@@ -87,33 +85,13 @@ No other landing file, copy string or layout was changed.
 
 ### QAR research desk (`QuantAdvisorResearch`)
 
-- Palette: navy `#1D3F66`, two white horizontal bars, a shorter teal bar `#4FB3A7`, and pale-blue baseline.
+- Palette: navy `#1D3F66`, a white stepped line ending in a teal dot `#4FB3A7`, and pale-blue baseline.
 - This replaces any earlier r1 `icon.svg` / `icon-16.svg` /
   `icon-maskable.svg` in the same destination. Delete the old trio so only one
   master remains.
 - The teal glyph is **4.26:1** on navy. That clears the 3:1 non-text threshold
   but not 4.5:1 text contrast; do not set small text in this teal on navy.
 - If the site already ships a manifest, merge per the procedure above.
-
-### AI gateway (`QuantAIService`)
-
-- Palette: signal-orange `#FF7A1A` plate, near-black `#0E0F10` gate posts, request line and endpoint, light-orange baseline.
-- The approved original has no added rim; its palette is fixed in both schemes.
-- **Static-asset route is TBC.** If the gateway service does not serve static
-  files, the frontend host (not this PR) must expose `/assets/icons/`. Do not
-  add backend handlers, mounts or proxy rules as part of an icon change.
-- Theme colours: light `#F3F4F6`, dark `#0E0F10`; background `#0E0F10`.
-
-### Reconciliation ledger
-
-- Palette: paper `#EDE5D3`, ink `#211E19`, matched green `#2C5A39`, amber
-  `#9A6410`. The symmetric chevron and original ink border remain fixed in both schemes.
-- The paper plate is the visible surface on light chrome; the ink rim is what
-  keeps it legible where the surface is light. Do not strip the rim from the
-  static PNGs.
-- Repo slug and asset root are **not** proven here. Confirm before copying.
-- If reconciliation and console are separate frontends, use the same set in
-  both; the folder is the canonical copy.
 
 ## What to delete after integration
 

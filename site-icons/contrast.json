@@ -1,6 +1,6 @@
 {
   "direction": "A",
-  "directionTitle": "Chart series",
+  "directionTitle": "Unified stepped line",
   "thresholds": {
     "glyphOnPlate": 3,
     "dotOnPlate": 3,
@@ -60,60 +60,6 @@
         "rimAlpha": 0,
         "rimOnTabLight": 9.76,
         "rimOnTabDark": 1.65
-      }
-    },
-    "qas-gateway": {
-      "light": {
-        "glyphOnPlate": 7.36,
-        "dotOnPlate": 7.36,
-        "baselineOnPlate": 1.87,
-        "plateOnTab": 2.37,
-        "plateOnTabLight": 2.37,
-        "plateOnTabDark": 6.81,
-        "rimOnTabLight": 2.37,
-        "rimOnTabDark": 6.81
-      },
-      "dark": {
-        "glyphOnPlate": 7.36,
-        "dotOnPlate": 7.36,
-        "baselineOnPlate": 1.87,
-        "plateOnTab": 2.37,
-        "plateOnTabLight": 2.37,
-        "plateOnTabDark": 6.81,
-        "rimOnTabLight": 2.37,
-        "rimOnTabDark": 6.81
-      },
-      "static": {
-        "rimAlpha": 0,
-        "rimOnTabLight": 2.37,
-        "rimOnTabDark": 6.81
-      }
-    },
-    "qrs-reconciliation": {
-      "light": {
-        "glyphOnPlate": 13.25,
-        "dotOnPlate": 6.37,
-        "baselineOnPlate": 3.98,
-        "plateOnTab": 1.14,
-        "plateOnTabLight": 1.14,
-        "plateOnTabDark": 14.16,
-        "rimOnTabLight": 15.09,
-        "rimOnTabDark": 1.07
-      },
-      "dark": {
-        "glyphOnPlate": 13.25,
-        "dotOnPlate": 6.37,
-        "baselineOnPlate": 3.98,
-        "plateOnTab": 1.14,
-        "plateOnTabLight": 1.14,
-        "plateOnTabDark": 14.16,
-        "rimOnTabLight": 15.09,
-        "rimOnTabDark": 1.07
-      },
-      "static": {
-        "rimAlpha": 1,
-        "rimOnTabLight": 15.09,
-        "rimOnTabDark": 1.07
       }
     },
     "organisation-landing": {
