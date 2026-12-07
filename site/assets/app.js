@@ -81,10 +81,28 @@
     });
   }
 
-  layerButtons.forEach(function (button) {
+  layerButtons.forEach(function (button, index) {
     button.addEventListener("click", function () {
       activeLayer = button.getAttribute("data-layer");
       renderLayer();
+    });
+    button.addEventListener("keydown", function (event) {
+      var nextIndex = -1;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+        nextIndex = (index + 1) % layerButtons.length;
+      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + layerButtons.length) % layerButtons.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = layerButtons.length - 1;
+      }
+      if (nextIndex === -1) return;
+      event.preventDefault();
+      var target = layerButtons[nextIndex];
+      activeLayer = target.getAttribute("data-layer");
+      renderLayer();
+      target.focus();
     });
   });
 
@@ -220,6 +238,30 @@
       menuButton.focus();
     }
   });
+
+  if (nav && typeof IntersectionObserver === "function") {
+    var sectionLinks = {};
+    nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      if (id) sectionLinks[id] = link;
+    });
+    var setCurrentSection = function (id) {
+      Object.keys(sectionLinks).forEach(function (key) {
+        if (key === id) sectionLinks[key].setAttribute("aria-current", "location");
+        else sectionLinks[key].removeAttribute("aria-current");
+      });
+    };
+    var observer = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+      if (!visible.length) return;
+      visible.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+      setCurrentSection(visible[0].target.id);
+    }, { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.4] });
+    Object.keys(sectionLinks).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  }
 
   apply();
 })();

@@ -16,6 +16,7 @@
         "A personal quant system: four capital layers, three risk tiers and one shared signal, with the rules and code in the open. Research only; not investment advice.",
 
       nav_label: "Primary",
+      skip_to_main: "Skip to main content",
       lang_switch: "Switch language",
       theme_to_dark: "Switch to dark theme",
       theme_to_light: "Switch to light theme",
@@ -146,6 +147,7 @@
         "一套个人量化系统：四层资金、三档风险、同一套信号；规则、代码与边界都公开。仅供研究，不构成投资建议。",
 
       nav_label: "主导航",
+      skip_to_main: "跳到正文",
       lang_switch: "切换语言",
       theme_to_dark: "切换到深色主题",
       theme_to_light: "切换到浅色主题",

@@ -355,3 +355,15 @@ test("section header side copy starts at the heading top and stacks when narrow"
   assert.match(narrowBlock, /\.section-head\s*\{[^}]*grid-template-columns:\s*1fr/s, "section header must stack when narrow");
   assert.match(narrowBlock, /\.section-side\s*\{[^}]*padding-top:\s*0/s, "stacked side copy must not keep the top offset");
 });
+
+test("skip-link, 44px touch targets, and strata keyboard navigation are wired", () => {
+  assert.match(html, /<a\b[^>]*class="skip-link"[^>]*href="#main"/);
+  assert.match(html, /<main\b[^>]*id="main"/);
+  assert.match(css, /\.skip-link\b/);
+  assert.match(css, /@media \(pointer: coarse\)/);
+  assert.match(css, /\.tg\s*\{[^}]*height:\s*44px/);
+  assert.match(css, /\.budget-label\s*\{[^}]*var\(--qsl-ink3\)/);
+  assert.match(appJs, /ArrowDown/);
+  assert.match(appJs, /ArrowUp/);
+  assert.match(appJs, /aria-current/);
+});
