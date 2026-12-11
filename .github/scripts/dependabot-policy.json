@@ -1,5 +1,6 @@
 {
   "action_files": [
-    ".github/workflows/docs-check.yml"
+    ".github/workflows/docs-check.yml",
+    ".github/workflows/engineering-governance.yml"
   ]
 }
