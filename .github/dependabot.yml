@@ -5,12 +5,9 @@ updates:
   schedule:
     interval: weekly
   commit-message:
-    prefix: "chore"
+    prefix: chore
   groups:
     actions:
       patterns:
-        - "*"
-      update-types:
-        - minor
-        - patch
+      - '*'
   open-pull-requests-limit: 5
