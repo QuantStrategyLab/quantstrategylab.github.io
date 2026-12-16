@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   policy:
-    uses: QuantStrategyLab/.github/.github/workflows/docs-acceptance.yml@666d410778b9f040a3b5c0fb5d76020865ccb82d
+    uses: QuantStrategyLab/.github/.github/workflows/docs-acceptance.yml@d53626da13253a4b5fc39874f892ccf7c7714d97
     with:
       policy-revision: b4966bdd8780cad3ae5154ae50d8b98259a16dc6
       mode: enforce
@@ -28,10 +28,10 @@ jobs:
     steps:
       - name: Require documentation policy acceptance
         run: test "${{ needs.policy.result }}" = "success"
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Test the site publication checker
