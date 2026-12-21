@@ -1,12 +1,12 @@
 {
-  "name": "QuantStrategyLab / 量化策略实验室",
+  "name": "QuantStrategyLab",
   "short_name": "QSL",
-  "description": "QuantStrategyLab — 量化策略实验室. Direction A chart-series icon set.",
+  "description": "QuantStrategyLab. Direction A chart-series icon set.",
   "lang": "en",
   "dir": "ltr",
   "display": "standalone",
-  "background_color": "#F8F9FB",
-  "theme_color": "#15161F",
+  "background_color": "#EFF3F1",
+  "theme_color": "#101615",
   "icons": [
     {
       "src": "icon-192.png",

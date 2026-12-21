@@ -10,7 +10,7 @@ Active. This repository publishes the static organization landing page and icon 
 
 ## What this is
 
-A dependency-free HTML and CSS landing page introducing QuantStrategyLab and its open-source repositories, together with the source icon specifications and local verification scripts used to build and check the published `site/` directory.
+A dependency-free HTML, CSS and JavaScript landing page introducing QuantStrategyLab and its open-source repositories, together with the source icon specifications and local verification scripts used to build and check the published `site/` directory.
 
 ## What this is not
 
@@ -46,7 +46,7 @@ The site has no runtime environment variables or configuration files. GitHub Pag
 
 ## Architecture
 
-The published site is pure static HTML and CSS in `site/` with zero external network requests at runtime. Icon masters and specifications live outside `site/` under `site-icons/` and are compiled into `site/` by `scripts/build-site-icons.mjs`. Publication checks verify icon integrity, contrast, i18n key parity, and public content boundaries before deployment.
+The published site is static HTML, CSS and one script in `site/` with zero external network requests at runtime. Icon masters and specifications live outside `site/` under `site-icons/` and are compiled into `site/` by `scripts/build-site-icons.mjs`. Publication checks verify icon integrity, contrast, the pinned font file, and public content boundaries before deployment.
 
 ## Repository layout
 

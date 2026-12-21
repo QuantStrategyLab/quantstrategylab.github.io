@@ -24,6 +24,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import NamedTuple
 
+from site_fonts import is_reviewed_font
+
 SKIP_DIRS = {
     ".git", "node_modules", ".venv", "venv", "__pycache__", "build", "dist",
     ".gradle", ".mypy_cache", ".pytest_cache", ".ruff_cache", "site-packages",
@@ -635,21 +637,15 @@ def read_deployed_site_asset(root: Path, path: Path) -> tuple[str, str | None]:
         return "skip", None
     suffix = path.suffix.lower()
     raw = path.read_bytes()
-    if suffix == ".png":
-        inspected = inspect_png_asset(raw)
-        if inspected is None:
-            return "unscanned_binary", None
-        text, has_text_meta = inspected
-        return ("png_metadata", text) if has_text_meta else ("text", text)
-    if suffix == ".ico":
-        inspected = inspect_ico_asset(raw)
+    if suffix in (".png", ".ico"):
+        inspected = inspect_png_asset(raw) if suffix == ".png" else inspect_ico_asset(raw)
         if inspected is None:
             return "unscanned_binary", None
         text, has_text_meta = inspected
         return ("png_metadata", text) if has_text_meta else ("text", text)
     if suffix in ALLOWED_SITE_TEXT_SUFFIXES:
         return _decode_site_text(raw)
-    return "unscanned_binary", None
+    return ("skip" if is_reviewed_font(rel, raw) else "unscanned_binary"), None
 
 
 INTERNAL_IPV4_NETWORKS = (

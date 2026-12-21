@@ -117,7 +117,7 @@ npm test
 
 `tests/icons.test.mjs` fails closed on: missing files, wrong PNG dimensions,
 ICO frames other than 16/32/48, ICO frames that differ from the shipped PNGs,
-malformed or non-bilingual manifests, manifest icons that do not exist, SVG
+malformed or non-English manifests, manifest icons that do not exist, SVG
 text or external references, changed approved masters, incomplete original inventory,
 console contrast below its thresholds, stale `contrast.json`, a preview that is not 3000 px wide
 with both media sections, and a landing copy that differs from the package.
