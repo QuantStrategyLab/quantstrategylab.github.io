@@ -16,6 +16,8 @@ import zlib
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from test_site_fonts import ReviewedFontTest  # noqa: F401  (run with this suite in CI)
+
 _spec = importlib.util.spec_from_file_location(
     "check_site", Path(__file__).with_name("check_site.py")
 )
