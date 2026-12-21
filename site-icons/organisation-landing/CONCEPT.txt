@@ -1,7 +1,6 @@
 DIRECTION A — UNIFIED STEPPED LINE
 Site: Organisation landing
 English name: QuantStrategyLab
-Chinese name: 量化策略实验室
 
 Palette (light media): plate #22483E; glyph #F5F4EF; accent #F5F4EF; secondary #211E19; baseline #8EB8A8; rim #22483E @ 0
 Palette (dark media):  plate #22483E; glyph #F5F4EF; accent #F5F4EF; secondary #211E19; baseline #8EB8A8; rim #22483E @ 0

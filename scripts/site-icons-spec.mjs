@@ -56,8 +56,7 @@ export const SITES = [
     label: "CONSOLE",
     title: "Meridian console",
     englishName: "QuantStrategyLab Console",
-    chineseName: "量化策略实验室 · 控制台",
-    name: "QuantStrategyLab Console / 控制台",
+    name: "QuantStrategyLab Console",
     shortName: "QSL Console",
     assetBase: "assets/icons",
     concept:
@@ -99,8 +98,7 @@ export const SITES = [
     label: "RESEARCH",
     title: "Research desk",
     englishName: "QuantStrategyLab Research",
-    chineseName: "量化策略实验室 · 研究",
-    name: "QuantStrategyLab Research / 研究",
+    name: "QuantStrategyLab Research",
     shortName: "QSL Research",
     assetBase: "assets/icons",
     concept:
@@ -144,8 +142,7 @@ export const SITES = [
     label: "LANDING",
     title: "Organisation landing",
     englishName: "QuantStrategyLab",
-    chineseName: "量化策略实验室",
-    name: "QuantStrategyLab / 量化策略实验室",
+    name: "QuantStrategyLab",
     shortName: "QSL",
     assetBase: "assets/icons",
     concept:
@@ -172,10 +169,10 @@ export const SITES = [
       staticRimAlpha: 0,
       tabLight: "#F3F4F6",
       tabDark: "#16181D",
-      themeLight: "#F8F9FB",
-      themeDark: "#15161F",
-      themeColor: "#15161F",
-      backgroundColor: "#F8F9FB"
+      themeLight: "#EFF3F1",
+      themeDark: "#101615",
+      themeColor: "#101615",
+      backgroundColor: "#EFF3F1"
     },
     plate: { x: 0, y: 0, w: 64, h: 64, rx: 14 },
     borderWidth: 0,

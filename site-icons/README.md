@@ -47,7 +47,7 @@ Thirteen files, all local and deterministic:
 - `icon-16.png`, `icon-32.png`, `icon-192.png`, `icon-512.png`;
 - `apple-touch-icon.png` — 180 px, full bleed, 80% safe zone;
 - `icon-maskable-512.png`;
-- `manifest.webmanifest.json` — bilingual name, 192/512/maskable icons;
+- `manifest.webmanifest.json` — name, 192/512/maskable icons;
 - `head-snippet.html` — copy-ready head block;
 - `CONCEPT.txt` — palette, geometry and measured contrast.
 

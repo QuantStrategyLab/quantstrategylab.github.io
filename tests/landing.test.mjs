@@ -1,19 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { existsSync, readFileSync, statSync } from "node:fs";
 
-const require = createRequire(import.meta.url);
-const I18N = require("../site/assets/i18n.js");
-const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
-const css = readFileSync(new URL("../site/assets/styles.css", import.meta.url), "utf8");
-const appJs = readFileSync(new URL("../site/assets/app.js", import.meta.url), "utf8");
-const i18nJs = readFileSync(new URL("../site/assets/i18n.js", import.meta.url), "utf8");
-const favicon = readFileSync(new URL("../site/landing-light.svg", import.meta.url), "utf8");
+const read = (path) => readFileSync(new URL(`../site/${path}`, import.meta.url), "utf8");
+const html = read("index.html");
+const css = read("assets/styles.css");
+const appJs = read("assets/app.js");
+const favicon = read("landing-light.svg");
 
-const LOCALES = ["en", "zh-CN"];
 const THEMES = ["light", "dark"];
-const TOKENS = ["bg", "surf", "ink", "ink2", "ink3", "rule", "rule2", "acc", "acc2", "onacc"];
 const ALLOWED_LINKS = new Set([
   "https://github.com/QuantStrategyLab",
   "https://github.com/orgs/QuantStrategyLab/repositories",
@@ -26,11 +21,7 @@ const ALLOWED_LINKS = new Set([
 function themeTokens(theme) {
   const block = css.match(new RegExp(`\\[data-theme=${theme}\\]\\s*\\{([^}]*)\\}`));
   assert.ok(block, `missing [data-theme=${theme}] token block`);
-  const tokens = {};
-  for (const match of block[1].matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
-    tokens[match[1]] = match[2].trim();
-  }
-  return tokens;
+  return Object.fromEntries([...block[1].matchAll(/--([a-z0-9-]+)\s*:\s*(#[0-9A-Fa-f]{6});/g)].map((match) => [match[1], match[2]]));
 }
 
 function channel(value) {
@@ -51,99 +42,37 @@ function contrast(fg, bg) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test("i18n locales have identical key sets and non-empty values", () => {
-  assert.deepEqual(Object.keys(I18N).sort(), LOCALES.slice().sort());
-  assert.deepEqual(Object.keys(I18N["zh-CN"]).sort(), Object.keys(I18N.en).sort());
-  for (const locale of LOCALES) {
-    for (const [key, value] of Object.entries(I18N[locale])) {
-      assert.equal(typeof value, "string", `${locale}.${key} must be a string`);
-      assert.ok(value.trim().length > 0, `${locale}.${key} must not be empty`);
-    }
+test("the site is English only and carries no locale machinery", () => {
+  assert.match(html, /<html lang="en" data-theme="light">/);
+  for (const [name, text] of Object.entries({ html, css, appJs, manifest: read("manifest.webmanifest") })) {
+    assert.doesNotMatch(text, /[\u4e00-\u9fff]/, `${name} contains Chinese text`);
+    assert.doesNotMatch(text, /i18n|zh-CN|qsl-lang/, `${name} still refers to a second locale`);
   }
+  assert.ok(!existsSync(new URL("../site/assets/i18n.js", import.meta.url)));
 });
 
-test("every referenced i18n key exists in both locales", () => {
-  const referenced = new Set();
-  for (const match of html.matchAll(/data-i18n(?:-html|-aria)?="([^"]+)"/g)) {
-    referenced.add(match[1]);
-  }
-  for (const match of appJs.matchAll(/\btext\("([^"]+)"\)/g)) {
-    referenced.add(match[1]);
-  }
-  assert.ok(referenced.size >= 60, "expected the full landing copy to be referenced");
-  for (const key of referenced) {
-    for (const locale of LOCALES) {
-      assert.ok(
-        Object.prototype.hasOwnProperty.call(I18N[locale], key),
-        `${locale} is missing the key ${key}`
-      );
-    }
-  }
-});
-
-test("HTML-valued copy uses only em and br markup", () => {
-  for (const locale of LOCALES) {
-    const stripped = I18N[locale].h_title.replace(/<\/?(?:em|br)\s*\/?>/g, "");
-    assert.doesNotMatch(stripped, /[<>]/, `${locale}.h_title contains unexpected markup`);
-  }
-});
-
-test("light and dark themes define the same complete token set", () => {
-  const light = themeTokens("light");
-  const dark = themeTokens("dark");
-  assert.deepEqual(Object.keys(dark).sort(), Object.keys(light).sort());
-  for (const token of TOKENS) {
-    assert.ok(light[`--${token}`], `light theme is missing --${token}`);
-    assert.ok(dark[`--${token}`], `dark theme is missing --${token}`);
-    assert.match(light[`--${token}`], /^#[0-9A-Fa-f]{6}$/, `light --${token} must be a hex colour`);
-    assert.match(dark[`--${token}`], /^#[0-9A-Fa-f]{6}$/, `dark --${token} must be a hex colour`);
-  }
+test("light and dark themes define the same tokens", () => {
+  const light = Object.keys(themeTokens("light")).sort();
+  assert.ok(light.length >= 11);
+  assert.deepEqual(Object.keys(themeTokens("dark")).sort(), light);
 });
 
 test("text token pairs meet WCAG AA contrast in both themes", () => {
-  const pairs = [
-    ["ink", "bg"],
-    ["ink2", "bg"],
-    ["ink3", "bg"],
-    ["ink", "surf"],
-    ["ink2", "surf"],
-    ["ink3", "surf"],
-    ["ink2", "acc2"],
-    ["ink3", "acc2"],
-    ["acc", "bg"],
-    ["acc", "surf"],
-    ["acc", "acc2"],
-    ["onacc", "acc"],
-    ["bg", "ink"]
-  ];
   for (const theme of THEMES) {
     const tokens = themeTokens(theme);
-    for (const [fg, bg] of pairs) {
-      const ratio = contrast(tokens[`--${fg}`], tokens[`--${bg}`]);
-      assert.ok(
-        ratio >= 4.5,
-        `${theme}: --${fg} on --${bg} is ${ratio.toFixed(2)}:1, expected at least 4.5:1`
-      );
+    for (const [fg, bg] of [["ink", "bg"], ["ink2", "bg"], ["stop", "bg"], ["on-a", "a"], ["on-b", "b"], ["bg", "ink"]]) {
+      const ratio = contrast(tokens[fg], tokens[bg]);
+      assert.ok(ratio >= 4.5, `${theme}: --${fg} on --${bg} is ${ratio.toFixed(2)}:1`);
     }
   }
 });
 
-test("theme and language preferences persist and follow browser defaults", () => {
-  assert.match(appJs, /var STORAGE_LANG = "qsl-lang"/);
-  assert.match(appJs, /var STORAGE_THEME = "qsl-theme"/);
-  assert.match(appJs, /localStorage\.getItem\(key\)/);
-  assert.match(appJs, /localStorage\.setItem\(key, value\)/);
-  assert.match(appJs, /prefers-color-scheme: dark/);
-  assert.match(appJs, /navigator\.language/);
-  assert.match(appJs, /root\.lang = lang/);
-  assert.match(appJs, /setAttribute\("data-theme", theme\)/);
-  assert.match(html, /<html lang="en" data-theme="light">/);
-  assert.match(html, /localStorage\.getItem\(key\)/);
-  assert.match(html, /read\("qsl-lang"\)/);
-  assert.match(html, /read\("qsl-theme"\)/);
+test("the theme follows the system until the reader chooses", () => {
+  for (const source of [html, appJs]) assert.match(source, /"qsl-theme"/);
   assert.match(html, /prefers-color-scheme: dark/);
-  assert.match(html, /navigator\.language/);
-  assert.match(css, /:lang\(zh-CN\) body/);
+  assert.match(css, /html:not\(\[data-js\]\) \.js-theme/, "controls must stay hidden without scripting");
+  assert.match(appJs, /localStorage\.setItem\(STORAGE_THEME, next\)/);
+  assert.match(html, /<button type="button" class="theme js-theme" aria-label="Use dark colours">/);
 });
 
 test("document has one h1 and no skipped heading levels", () => {
@@ -156,7 +85,7 @@ test("document has one h1 and no skipped heading levels", () => {
       `heading level jumps from h${levels[index - 1]} to h${levels[index]}`
     );
   }
-  assert.ok(levels.includes(2) && levels.includes(3), "expected section and item headings");
+  assert.ok(levels.includes(2), "expected section headings");
 });
 
 test("all anchors target existing ids or allow-listed public pages", () => {
@@ -178,7 +107,7 @@ test("all anchors target existing ids or allow-listed public pages", () => {
   assert.ok(hrefs.includes("https://github.com/QuantStrategyLab/QuantPlatformKit"));
   assert.ok(hrefs.includes("https://github.com/orgs/QuantStrategyLab/repositories"));
   assert.ok(!hrefs.some((href) => /console|login|gateway/i.test(href)), "console/login links must not be published");
-  assert.match(html, /<div class="row"><h3 data-i18n="i2"/, "reconciliation ledger must be unlinked text");
+  assert.match(html, /<li><b>Reconciliation ledger<\/b>/, "reconciliation ledger must be unlinked text");
 });
 
 test("page has no third-party requests or runtime network calls", () => {
@@ -189,24 +118,15 @@ test("page has no third-party requests or runtime network calls", () => {
   assert.doesNotMatch(css, /url\(\s*["']?https?:/i, "CSS must not fetch remote resources");
   for (const api of ["fetch(", "XMLHttpRequest", "WebSocket", "EventSource", "sendBeacon"]) {
     assert.ok(!appJs.includes(api), `app.js must not use ${api}`);
-    assert.ok(!i18nJs.includes(api), `i18n.js must not use ${api}`);
   }
   assert.match(html, /<link rel="stylesheet" href="assets\/styles\.css">/);
-  assert.match(html, /<link rel="icon" href="\/favicon\.ico"/);
-  assert.match(html, /<link rel="icon" href="\/landing-light\.svg"/);
-  assert.match(html, /<script src="assets\/i18n\.js" defer><\/script>/);
   assert.match(html, /<script src="assets\/app\.js" defer><\/script>/);
 });
 
-test("controls expose accessible names and state", () => {
-  assert.match(html, /<button[^>]*class="tg js-lang"[^>]*aria-label="[^"]+"/);
-  assert.match(html, /<button[^>]*class="tg js-theme"[^>]*aria-label="[^"]+"[^>]*aria-pressed="false"/);
-  assert.match(html, /<button[^>]*class="tg menu js-menu"[^>]*aria-controls="primary-nav"[^>]*aria-expanded="false"/);
-  assert.match(html, /<nav[^>]*aria-label="Primary"/);
-  assert.match(appJs, /aria-pressed/);
-  assert.match(appJs, /aria-expanded/);
-  assert.match(appJs, /langButton\.lang = lang === "zh-CN" \? "en" : "zh-CN"/);
-  assert.match(appJs, /menu_close/);
+test("the font is self-hosted with its licence", () => {
+  assert.match(css, /url\("archivo\.woff2"\)/);
+  assert.ok(statSync(new URL("../site/assets/archivo.woff2", import.meta.url)).size < 100_000);
+  assert.match(read("assets/archivo-OFL.txt"), /SIL Open Font License, Version 1\.1/);
 });
 
 test("favicon is the local Direction A stepped equity mark", () => {
@@ -227,143 +147,61 @@ test("landing head links one Direction A icon family and its manifest", () => {
   assert.match(html, /<link rel="icon" href="\/landing-light\.svg" type="image\/svg\+xml">/);
   assert.match(html, /<link rel="apple-touch-icon" href="\/landing-light-apple-touch-180\.png">/);
   assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/);
-  assert.match(html, /<meta name="theme-color" content="#F8F9FB" media="\(prefers-color-scheme: light\)">/);
-  assert.match(html, /<meta name="theme-color" content="#15161F" media="\(prefers-color-scheme: dark\)">/);
+  assert.match(html, /<meta name="theme-color" content="#EFF3F1" media="\(prefers-color-scheme: light\)">/);
+  assert.match(html, /<meta name="theme-color" content="#101615" media="\(prefers-color-scheme: dark\)">/);
 });
 
 test("copy makes no performance, return or guarantee claims", () => {
-  const copy = LOCALES.map((locale) => Object.values(I18N[locale]).join("\n")).join("\n");
-  assert.doesNotMatch(copy, /\b\d+(?:\.\d+)?\s?%/, "percentage claim");
+  const copy = html.replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
   assert.doesNotMatch(copy, /\b(?:returns?|yield|profit|alpha|sharpe)\s*(?:of|:)?\s*\d/i, "numeric return claim");
   assert.doesNotMatch(copy, /\b(?:guarantee|guaranteed|risk[- ]free)\b/i, "guarantee language");
-  assert.doesNotMatch(copy, /保证|稳赚|无风险|收益率\s*\d/, "guarantee or return language (zh)");
+  assert.match(copy, /Nothing here is investment advice/);
+  assert.match(copy, /not anyone’s portfolio/);
 });
 
 test("site files contain no account identifiers, emails or tokens", () => {
-  const all = [html, css, appJs, i18nJs, favicon].join("\n");
+  const all = [html, css, appJs, favicon].join("\n");
   assert.doesNotMatch(all, /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "email address");
   assert.doesNotMatch(all, /\b(?:acct|account)[-_]?\d{3,}\b/i, "account-like identifier");
   assert.doesNotMatch(all, /\b(?:sk|pk|ghp)_[A-Za-z0-9]{10,}\b/, "token-like value");
   assert.doesNotMatch(all, /\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/, "card-like number");
 });
 
-test("quiet-finance design tokens use the --qsl- namespace", () => {
-  for (const theme of THEMES) {
-    const tokens = themeTokens(theme);
-    for (const token of ["bg", "surf", "fill", "ink", "ink2", "ink3", "rule", "acc", "acc2", "onacc", "sage", "night", "night-ink", "night-ink2"]) {
-      assert.match(
-        tokens[`--qsl-${token}`] || "",
-        /^#[0-9A-Fa-f]{6}$/,
-        `${theme} is missing the --qsl-${token} token`
-      );
-    }
-  }
-});
-
-test("the four approved sections appear in order", () => {
+test("sections appear in order", () => {
   const ids = [...html.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(ids, ["architecture", "risk", "rules", "index"]);
-  for (const layer of ["Layer 0", "Layer 1", "Layer 2", "Layer 3"]) {
-    assert.ok(html.includes(layer), `missing architecture ${layer}`);
-  }
-  for (const value of ["15", "30", "50"]) {
-    assert.match(html, new RegExp(`class="budget-value">${value}<`), `missing drawdown budget ${value}`);
-  }
-  for (const value of ["0.35", "0.65", "1.00"]) {
-    assert.match(html, new RegExp(`class="lambda-value">${value.replace(".", "\\.")}<`), `missing lambda ${value}`);
-  }
+  assert.deepEqual(ids, ["allocation", "hours", "stops", "research"]);
+});
+
+test("the static figure is the Balanced split, drawn to scale", () => {
+  const segments = [...html.matchAll(/class="seg seg-[abs]" style="--v:([\d.]+)"><b>([\d.]+)%</g)];
+  assert.deepEqual(segments.map((match) => Number(match[1])), [45.5, 19.5, 35]);
+  for (const [, drawn, printed] of segments) assert.equal(drawn, printed, "printed share differs from the drawn one");
+  // Padding or gaps would shift the scale, so the width is the share itself.
+  assert.match(css, /\.seg \{[^}]*flex: none;[^}]*width: calc\(var\(--v\) \* 1%\)/s);
+  const budgets = [...html.matchAll(/<li style="--v:(\d+)"[^>]*>.*?(\d+)%<\/li>/g)].map((match) => [match[1], match[2]]);
+  assert.deepEqual(budgets, [["15", "15"], ["30", "30"], ["50", "50"]]);
+});
+
+test("each level keeps its published exposure and drawdown budget", () => {
+  const tiers = [...html.matchAll(/value="(\d+)" data-budget="(\d+)"( checked)?> (\w+) <span>λ ([\d.]+)</g)]
+    .map(([, share, budget, checked, name, lambda]) => [name, Number(share), Number(budget), Number(lambda), Boolean(checked)]);
+  assert.deepEqual(tiers, [
+    ["Conservative", 35, 15, 0.35, false],
+    ["Balanced", 65, 30, 0.65, true],
+    ["Growth", 100, 50, 1, false]
+  ]);
+  assert.match(appJs, /SLOT_SHARES = \[0\.7, 0\.3\]/);
   assert.ok(html.includes("λ × portfolio + (1 − λ) × SHY"), "missing the sizing formula");
-  assert.equal((html.match(/class="rule"/g) || []).length, 4, "expected four enforced rules");
 });
 
-test("notes expose keyboard and touch state, not hover only", () => {
-  const buttons = [...html.matchAll(/<button\b[^>]*class="tip-btn"[^>]*>/g)].map((match) => match[0]);
-  assert.ok(buttons.length >= 3, "expected an i button for the notes");
-  for (const button of buttons) {
-    assert.match(button, /aria-expanded="false"/);
-    assert.match(button, /aria-controls="[^"]+"/);
-    assert.match(button, /aria-describedby="[^"]+"/);
-  }
-  assert.equal((html.match(/role="tooltip"/g) || []).length, buttons.length, "each tip needs a panel");
-  assert.match(css, /\.tip-wrap:hover \.tip-panel/);
-  assert.match(css, /\.tip-btn:focus-visible/);
-  assert.match(css, /\.tip-panel\[data-open="true"\]/);
-  assert.match(appJs, /tipButtons/);
-  assert.match(appJs, /aria-expanded/);
-  assert.match(appJs, /data-open/);
-  assert.match(appJs, /event\.key !== "Escape"/);
-  assert.doesNotMatch(html, /toggle\.js/);
-});
-
-test("architecture strata exposes four layer rows and one selected detail", () => {
-  const buttons = [...html.matchAll(/<button\b[^>]*class="st [^"]*"[^>]*>/g)].map((match) => match[0]);
-  assert.equal(buttons.length, 4, "expected one row per architecture layer");
-  assert.deepEqual(
-    buttons.map((button) => /data-layer="([0-3])"/.exec(button)?.[1]),
-    ["3", "2", "1", "0"],
-    "strata rows must run from Layer 3 down to Layer 0"
-  );
-  for (const button of buttons) {
-    assert.match(button, /aria-controls="layer-detail"/);
-    assert.match(button, /aria-pressed="(?:true|false)"/);
-  }
-  assert.equal(
-    buttons.filter((button) => /aria-pressed="true"/.test(button)).length,
-    1,
-    "exactly one strata row is selected"
-  );
-  assert.match(buttons[2], /aria-pressed="true"/, "Layer 1 is the default selection");
-  assert.match(html, /id="layer-detail"[^>]*aria-live="polite"/);
-  assert.match(appJs, /LAYER_CONTENT/);
-  assert.match(appJs, /data-layer/);
-  assert.match(appJs, /renderLayer\(\)/);
-});
-
-test("risk cards allocate the model by lambda and each bar totals 100", () => {
-  const cards = [...html.matchAll(/<article class="risk-card risk-[123]">([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length, 3, "expected a card per risk tier");
-  const expected = [
-    { lambda: "0.35", parts: [35, 65] },
-    { lambda: "0.65", parts: [65, 35] },
-    { lambda: "1.00", parts: [100] }
-  ];
-  cards.forEach((card, index) => {
-    const body = card[1];
-    const parts = [...body.matchAll(/class="alloc-seg alloc-[vs]" style="flex:(\d+)"/g)].map((match) => Number(match[1]));
-    assert.deepEqual(parts, expected[index].parts, `risk card ${index + 1} allocation segments`);
-    assert.equal(parts.reduce((sum, value) => sum + value, 0), 100, `risk card ${index + 1} must total 100`);
-    const printed = [...body.matchAll(/class="alloc-pct">(\d+)%</g)].map((match) => Number(match[1]));
-    assert.deepEqual(printed, parts, `risk card ${index + 1} printed shares must match its segments`);
-    assert.match(body, new RegExp(`class="lambda-value">${expected[index].lambda.replace(".", "\\.")}<`));
-    assert.match(body, /data-i18n-aria="alloc_aria_[123]"/);
-  });
-  assert.match(html, /data-i18n="alloc_note"/);
-  assert.match(html, /data-i18n="alloc_portfolio"/);
-  assert.match(html, /data-i18n="alloc_tbills"/);
-});
-
-test("section header side copy starts at the heading top and stacks when narrow", () => {
-  const head = css.match(/\.section-head\s*\{([^}]*)\}/);
-  assert.ok(head, "missing .section-head rule");
-  assert.match(head[1], /align-items:\s*start/, "side copy must align to the top of the heading");
-  assert.doesNotMatch(head[1], /align-items:\s*end/, "side copy must not sit on the heading baseline");
-  const side = css.match(/\.section-side\s*\{([^}]*)\}/);
-  assert.ok(side, "missing .section-side rule");
-  assert.match(side[1], /padding-top:\s*[1-9]/, "side copy needs a small optical top offset");
-  const narrow = css.slice(css.indexOf("@media (max-width: 980px)"));
-  const narrowBlock = narrow.slice(0, narrow.indexOf("@media (max-width: 760px)"));
-  assert.match(narrowBlock, /\.section-head\s*\{[^}]*grid-template-columns:\s*1fr/s, "section header must stack when narrow");
-  assert.match(narrowBlock, /\.section-side\s*\{[^}]*padding-top:\s*0/s, "stacked side copy must not keep the top offset");
-});
-
-test("skip-link, 44px touch targets, and strata keyboard navigation are wired", () => {
-  assert.match(html, /<a\b[^>]*class="skip-link"[^>]*href="#main"/);
-  assert.match(html, /<main\b[^>]*id="main"/);
-  assert.match(css, /\.skip-link\b/);
-  assert.match(css, /@media \(pointer: coarse\)/);
-  assert.match(css, /\.tg\s*\{[^}]*height:\s*44px/);
-  assert.match(css, /\.budget-label\s*\{[^}]*var\(--qsl-ink3\)/);
-  assert.match(appJs, /ArrowDown/);
-  assert.match(appJs, /ArrowUp/);
-  assert.match(appJs, /aria-current/);
+test("figures have a text equivalent and controls are operable", () => {
+  assert.match(html, /<a class="skip-link" href="#main">/);
+  assert.match(html, /<main id="main">/);
+  assert.match(html, /role="status"/);
+  assert.match(html, /<legend>Risk level<\/legend>/);
+  assert.match(html, /Orders are allowed from 09:30 to 16:00 Eastern Time, or until 13:00 on half days\./);
+  assert.match(css, /\.theme \{ width: 44px; height: 44px;/);
+  assert.match(css, /nav a \{[^}]*min-height: 44px/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /:focus-visible/);
 });

@@ -489,7 +489,7 @@ function manifestFor(site) {
   return {
     name: site.name,
     short_name: site.shortName,
-    description: `${site.englishName} — ${site.chineseName}. Direction A chart-series icon set.`,
+    description: `${site.englishName}. Direction A chart-series icon set.`,
     lang: "en",
     dir: "ltr",
     display: "standalone",
@@ -528,7 +528,6 @@ function snippetFor(site) {
     : `<link rel="icon" href="${svgPath}" type="image/svg+xml">\n${icoLink}`;
   return `<!-- ${site.englishName} — Direction A "Unified stepped line" icons.
      en: ${site.englishName}
-     zh-CN: ${site.chineseName}
      Replace the existing favicon and manifest links with this block; keep exactly one manifest link. -->
 ${iconLinks}
 <link rel="apple-touch-icon" href="${applePath}">
@@ -545,7 +544,6 @@ function conceptFor(site) {
   return `DIRECTION A — UNIFIED STEPPED LINE
 Site: ${site.title}
 English name: ${site.englishName}
-Chinese name: ${site.chineseName}
 
 Palette (light media): plate ${palette.plate}; glyph ${palette.glyph}; accent ${palette.accent}; secondary ${palette.accent2}; baseline ${palette.baseline}; rim ${palette.rim.color} @ ${palette.rim.alpha}
 Palette (dark media):  plate ${dark.plate}; glyph ${dark.glyph}; accent ${dark.accent}; secondary ${dark.accent2}; baseline ${dark.baseline}; rim ${dark.rim.color} @ ${dark.rim.alpha}

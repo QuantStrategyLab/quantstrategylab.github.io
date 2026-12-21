@@ -1,7 +1,6 @@
 DIRECTION A — UNIFIED STEPPED LINE
 Site: Research desk
 English name: QuantStrategyLab Research
-Chinese name: 量化策略实验室 · 研究
 
 Palette (light media): plate #1D3F66; glyph #FFFFFF; accent #4FB3A7; secondary #4FB3A7; baseline #9DBBE0; rim #1D3F66 @ 0
 Palette (dark media):  plate #1D3F66; glyph #FFFFFF; accent #4FB3A7; secondary #4FB3A7; baseline #9DBBE0; rim #1D3F66 @ 0

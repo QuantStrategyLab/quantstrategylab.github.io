@@ -1,7 +1,6 @@
 DIRECTION A — UNIFIED STEPPED LINE
 Site: Meridian console
 English name: QuantStrategyLab Console
-Chinese name: 量化策略实验室 · 控制台
 
 Palette (light media): plate #2563EB; glyph #FFFFFF; accent #E6E4DE; secondary #93C5FD; baseline #93C5FD; rim #E6E4DE @ 0
 Palette (dark media):  plate #2563EB; glyph #FFFFFF; accent #E6E4DE; secondary #93C5FD; baseline #93C5FD; rim #E6E4DE @ 0

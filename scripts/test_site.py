@@ -16,6 +16,8 @@ import zlib
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from test_site_fonts import ReviewedFontTest  # noqa: F401  (run with this suite in CI)
+
 _spec = importlib.util.spec_from_file_location(
     "check_site", Path(__file__).with_name("check_site.py")
 )
@@ -165,7 +167,6 @@ class LeakTest(CheckerTestCase):
         self.write(
             "site/index.html",
             '<link rel="stylesheet" href="assets/styles.css">\n'
-            '<script src="assets/i18n.js" defer></script>\n'
             '<script src="assets/app.js" defer></script>\n'
             f"{approved_inline_svg.group(0)}\n"
             '<a href="https://YOUR_SUBDOMAIN.workers.dev">docs</a>\n'
@@ -187,7 +188,6 @@ class LeakTest(CheckerTestCase):
         (self.root / "site/clean-extra.ico").write_bytes(_make_ico(clean_png))
         (self.root / "site/assets").mkdir(parents=True, exist_ok=True)
         (self.root / "site/assets/app.js").write_bytes((repo_root / "site/assets/app.js").read_bytes())
-        (self.root / "site/assets/i18n.js").write_bytes((repo_root / "site/assets/i18n.js").read_bytes())
         self.write("site/unused.css", "p { display: none; }\n")
 
         clean_report = self.report()

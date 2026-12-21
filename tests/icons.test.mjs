@@ -195,11 +195,11 @@ test("favicons carry 16, 32 and 48 PNG frames with matching 16/32 files", () => 
   }
 });
 
-test("manifests are bilingual, relative and resolve to shipped icons", () => {
+test("manifests are English, relative and resolve to shipped icons", () => {
   for (const site of SITES) {
     const manifest = JSON.parse(text(siteFile(site, "manifest.webmanifest.json")));
     assert.equal(typeof manifest.name, "string");
-    assert.match(manifest.name, /[\u4e00-\u9fff]/, `${site.key}: manifest name needs Chinese copy`);
+    assert.doesNotMatch(manifest.name, /[\u4e00-\u9fff]/, `${site.key}: manifest name must be English only`);
     assert.ok(manifest.name.toLowerCase().includes("quantstrategylab"), `${site.key}: manifest name needs English copy`);
     assert.equal(manifest.short_name, site.shortName);
     assert.match(manifest.theme_color, HEX, `${site.key}: theme_color`);
@@ -270,7 +270,7 @@ test("head snippets link one manifest, measured theme colours and resolvable pat
     assert.match(snippet, new RegExp(`content="${site.palette.themeLight}" media="\\(prefers-color-scheme: light\\)"`));
     assert.match(snippet, new RegExp(`content="${site.palette.themeDark}" media="\\(prefers-color-scheme: dark\\)"`));
     assert.match(snippet, new RegExp(site.englishName));
-    assert.match(snippet, /[\u4e00-\u9fff]/, `${site.key}: snippet needs Chinese copy`);
+    assert.doesNotMatch(snippet, /[\u4e00-\u9fff]/, `${site.key}: snippet must be English only`);
     for (const match of snippet.matchAll(/href="([^"]+)"/g)) {
       assert.doesNotMatch(match[1], /^(?:https?:)?\/\//, `${site.key}: snippet must not use external links`);
       if (landing) {
@@ -377,8 +377,8 @@ test("landing serves the organisation set from its root under usage names", () =
   assert.match(html, /<link rel="icon" href="\/landing-light\.svg" type="image\/svg\+xml">/);
   assert.match(html, /<link rel="apple-touch-icon" href="\/landing-light-apple-touch-180\.png">/);
   assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/);
-  assert.match(html, /<meta name="theme-color" content="#F8F9FB" media="\(prefers-color-scheme: light\)">/);
-  assert.match(html, /<meta name="theme-color" content="#15161F" media="\(prefers-color-scheme: dark\)">/);
+  assert.match(html, /<meta name="theme-color" content="#EFF3F1" media="\(prefers-color-scheme: light\)">/);
+  assert.match(html, /<meta name="theme-color" content="#101615" media="\(prefers-color-scheme: dark\)">/);
   assert.doesNotMatch(html, /#2F6FED|>QSL<\/text>/, "old favicon identity must be gone");
   assert.doesNotMatch(html, /href="assets\/(favicon|icons)/, "landing must not keep the pre-usage asset layout");
 

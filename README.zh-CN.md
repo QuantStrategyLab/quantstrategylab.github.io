@@ -46,7 +46,7 @@ python3 -m http.server --directory site 8080
 
 ## 架构
 
-已发布站点为 `site/` 目录下的纯静态 HTML 与 CSS，运行时不发起任何外部网络请求。图标源文件与规格保存在 `site/` 之外的 `site-icons/` 目录中，由 `scripts/build-site-icons.mjs` 生成并同步到 `site/`。发布检查会在部署前校验图标完整性、对比度、双语键值一致性及公开内容边界。
+已发布站点为 `site/` 目录下的静态 HTML、CSS 与一个脚本，运行时不发起任何外部网络请求。图标源文件与规格保存在 `site/` 之外的 `site-icons/` 目录中，由 `scripts/build-site-icons.mjs` 生成并同步到 `site/`。发布检查会在部署前校验图标完整性、对比度、固定的字体文件及公开内容边界。
 
 ## 仓库结构
 
