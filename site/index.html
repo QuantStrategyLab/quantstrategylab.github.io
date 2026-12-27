@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QuantStrategyLab: where the money goes, and what stops it</title>
-<meta name="description" content="A personal quant system with its allocation, limits and code in public. Research only; not investment advice.">
+<meta name="description" content="One person’s investing system, with its split, loss limits and code in public. Research only; not investment advice.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/landing-light.svg" type="image/svg+xml">
@@ -36,8 +36,8 @@
       <span>QuantStrategyLab</span>
     </a>
     <nav aria-label="Primary">
-      <a href="#hours">Trading hours</a>
       <a href="#stops">What stops it</a>
+      <a href="#compare">Compare</a>
       <a href="#research">Research</a>
       <a href="https://github.com/QuantStrategyLab">GitHub</a>
     </nav>
@@ -49,69 +49,68 @@
   <section class="w hero" id="allocation" aria-labelledby="hero-title">
     <div class="intro">
       <h1 id="hero-title">Where the money goes, and what stops it.</h1>
-      <p>QuantStrategyLab is a personal quant system. Its allocation, limits and code are public. Every bar on this page is drawn to scale.</p>
+      <p>QuantStrategyLab is one person’s investing system. It is built to hold a few US funds by fixed rules, with a review once a month. It is still being tested. The rules and the code are public. You cannot buy it or sign up for it.</p>
     </div>
 
     <fieldset class="tiers js-tiers">
-      <legend>Risk level</legend>
-      <label><input type="radio" name="tier" value="35" data-budget="15"> Conservative <span>λ 0.35</span></label>
-      <label><input type="radio" name="tier" value="65" data-budget="30" checked> Balanced <span>λ 0.65</span></label>
-      <label><input type="radio" name="tier" value="100" data-budget="50"> Growth <span>λ 1.00</span></label>
+      <legend>Say you put in $10,000. How large a loss could you watch on paper without selling?</legend>
+      <label><input type="radio" name="tier" value="35" data-budget="15"> $1,500</label>
+      <label><input type="radio" name="tier" value="65" data-budget="30" checked> $3,000 <span>Default</span></label>
+      <label><input type="radio" name="tier" value="100" data-budget="50"> $5,000</label>
     </fieldset>
 
     <div class="scale">
-      <div class="reserve"><b>Emergency reserve</b><span>Permanently outside the system. Not to scale.</span></div>
+      <div class="reserve"><b>Emergency savings</b><span>Stay outside. The system never touches them.</span></div>
       <div>
         <div class="bar js-bar">
-          <div class="seg seg-a" style="--v:45.5"><b>45.5%</b><small>Slot A, <br>70% of the portfolio</small></div>
-          <div class="seg seg-b" style="--v:19.5"><b>19.5%</b><small>Slot B, <br>30% of the portfolio</small></div>
-          <div class="seg seg-s" style="--v:35"><b>35%</b><small>Short-term Treasuries (SHY)</small></div>
+          <div class="seg seg-a" style="--v:45.5"><b>$4,550</b><small>US stocks and gold, <br>adjusted to the market trend</small></div>
+          <div class="seg seg-b" style="--v:19.5"><b>$1,950</b><small>US dividend stocks</small></div>
+          <div class="seg seg-s" style="--v:35"><b>$3,500</b><small>Short-term US government bonds</small></div>
         </div>
-        <div class="ticks" aria-hidden="true"><span>0</span><span>50</span><span>100% of investable capital</span></div>
+        <div class="ticks" aria-hidden="true"><span>$0</span><span>$5,000</span><span>$10,000</span></div>
       </div>
-      <div class="label"><b>Drawdown budget</b>same scale</div>
+      <div class="label"><b>Paper loss</b>same scale</div>
       <ol class="budget js-budget" style="--v:30">
-        <li style="--v:15"><span class="sr-only">Conservative: </span>15%</li>
-        <li style="--v:30" class="on"><span class="sr-only">Balanced: </span>30%</li>
-        <li style="--v:50"><span class="sr-only">Growth: </span>50%</li>
+        <li style="--v:15">$1,500</li>
+        <li style="--v:30" class="on">$3,000</li>
+        <li style="--v:50">$5,000</li>
       </ol>
     </div>
     <p class="sr-only js-status" role="status"></p>
     <div class="caption">
-      <p>All three levels follow the same signal. The level sets only λ, the share that goes into the portfolio: <span class="formula">λ × portfolio + (1 − λ) × SHY</span>. λ never exceeds 1.00, so nothing is levered.</p>
-      <p>Slots C and D exist but hold nothing; D needs a separate admission decision. This is the model split, not anyone’s portfolio.</p>
-    </div>
-  </section>
-
-  <section class="w part" id="hours" aria-labelledby="hours-title">
-    <h2 id="hours-title">Orders go out for six and a half hours a trading day.</h2>
-    <p class="sr-only">Orders are allowed from 09:30 to 16:00 Eastern Time, or until 13:00 on half days. Nothing is placed at any other time.</p>
-    <div class="day" aria-hidden="true">
-      <div class="track">
-        <span class="shut">No orders</span>
-        <div class="open">Orders allowed</div>
-        <div class="half">Half days<br>end here</div>
-        <span class="shut late">No orders. Nothing is placed overnight.</span>
-      </div>
-      <div class="clock"><span style="--t:0">00:00</span><span style="--t:9.5" class="key">09:30</span><span style="--t:13" class="mid">13:00</span><span style="--t:16" class="key">16:00</span><span style="--t:24">24:00 ET</span></div>
+      <p><b>The loss is an estimate.</b> In about one of five modelled ten-year paths it was larger. It is counted from the highest value reached. At this loss the system stops adding risk, but it does not sell. Money you need within three years does not belong here.</p>
+      <p><b>This is the long-term core.</b> It never borrows. Part of the stock money sits in a fund that moves about twice as much as the Nasdaq 100 each day, up and down. This is the model split in a rising market, not anyone’s portfolio.</p>
+      <p><b>An intraday add-on is not available.</b> It would buy and sell within the same day. It has passed one test on past prices. It is not running, and nothing is being recorded yet.</p>
     </div>
   </section>
 
   <section class="w part split" id="stops" aria-labelledby="stops-title">
     <div>
       <h2 id="stops-title">What stops it</h2>
-      <p>Each rule has a test. If someone bypasses the rule, the test fails and so does the build. A missing check counts as a failed one.</p>
+      <p>Every rule is tested automatically. A change that breaks a rule is rejected, and a missing check counts as a failed one.</p>
     </div>
     <table>
       <thead><tr><th scope="col">When this happens</th><th scope="col">The system does this</th></tr></thead>
       <tbody>
-        <tr class="halt"><td>An input is missing, stale or over its limit</td><td>Rejects the action</td></tr>
-        <tr class="halt"><td>The fuse has latched</td><td>Takes no new risk</td></tr>
-        <tr><td>The quarterly Bayesian check raises an alert</td><td>Warns, and leaves the weights alone</td></tr>
-        <tr><td>An AI sentinel sees a ledger mismatch, a fuse that is not isolated, or a drifting assumption</td><td>Reports it. AI never forecasts, tunes or places orders</td></tr>
-        <tr><td>The three shadow ledgers run the same signal</td><td>Keeps them read-only, apart from any live book</td></tr>
+        <tr class="halt"><td>A price or an account figure is missing, old or over its limit</td><td>Does not send the order</td></tr>
+        <tr class="halt"><td>It is outside regular New York hours (09:30 to 16:00, earlier on half days)</td><td>Sends no orders</td></tr>
+        <tr class="halt"><td>The loss limit is reached</td><td>Adds no new risk</td></tr>
+        <tr><td>The quarterly check raises an alert</td><td>Warns. The split stays the same</td></tr>
+        <tr><td>An AI check finds that the records do not match</td><td>Reports it. AI never forecasts prices, changes the rules or places orders</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section class="w part split" id="compare" aria-labelledby="compare-title">
+    <div>
+      <h2 id="compare-title">What it is compared with</h2>
+      <p>Three simpler ways to invest the same deposits. If one of them does as well, it is the better choice.</p>
+    </div>
+    <ol class="links">
+      <li><b>Regular investing in QQQ</b><span>A fund of the 100 largest Nasdaq companies outside finance</span></li>
+      <li><b>Regular investing in the S&amp;P 500</b><span>About 500 large US companies</span></li>
+      <li><b>QQQ plus short bonds</b><span>Just enough QQQ to carry the same risk as this system, the rest in short-term bonds</span></li>
+    </ol>
   </section>
 
   <section class="w part split" id="research" aria-labelledby="research-title">
@@ -120,12 +119,11 @@
       <p>No performance figures are published here.</p>
     </div>
     <ul class="links">
-      <li class="lead"><a href="/QuantAdvisorResearch/">Weekly research</a><span>A sector ETF screen and a stock watchlist, every week, with the full archive and an RSS feed.</span></li>
-      <li><a href="https://github.com/QuantStrategyLab/QuantAdvisorResearch">Research notes</a><span>Strategy reviews, evaluation methods and the reasoning behind each decision</span></li>
-      <li><a href="https://github.com/QuantStrategyLab/UsEquityStrategies">Strategy code</a><span>US equity and ETF strategies</span></li>
-      <li><a href="https://github.com/QuantStrategyLab/QuantPlatformKit">Platform code</a><span>Libraries, contracts and tests</span></li>
-      <li><a href="https://github.com/orgs/QuantStrategyLab/repositories">All repositories</a><span>The GitHub organization</span></li>
-      <li><b>Reconciliation ledger</b><span>Daily record of broker balances, with every unreconciled item listed. Not public.</span></li>
+      <li class="lead"><a href="/QuantAdvisorResearch/">Weekly research</a><span>Which US sectors and stocks pass the weekly screen, with every past issue.</span></li>
+      <li><a href="https://github.com/QuantStrategyLab/QuantAdvisorResearch">Research notes</a><span>How the weekly research is made and checked</span></li>
+      <li><a href="https://github.com/QuantStrategyLab/UsEquityStrategies">Strategy code</a><span>The rules for US stocks and funds</span></li>
+      <li><a href="https://github.com/QuantStrategyLab/QuantPlatformKit">Platform code</a><span>Shared libraries and their tests</span></li>
+      <li><a href="https://github.com/orgs/QuantStrategyLab/repositories">All repositories</a><span>Everything on GitHub</span></li>
     </ul>
   </section>
 </main>

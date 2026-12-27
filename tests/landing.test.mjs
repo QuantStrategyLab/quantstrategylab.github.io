@@ -107,7 +107,6 @@ test("all anchors target existing ids or allow-listed public pages", () => {
   assert.ok(hrefs.includes("https://github.com/QuantStrategyLab/QuantPlatformKit"));
   assert.ok(hrefs.includes("https://github.com/orgs/QuantStrategyLab/repositories"));
   assert.ok(!hrefs.some((href) => /console|login|gateway/i.test(href)), "console/login links must not be published");
-  assert.match(html, /<li><b>Reconciliation ledger<\/b>/, "reconciliation ledger must be unlinked text");
 });
 
 test("page has no third-party requests or runtime network calls", () => {
@@ -169,39 +168,43 @@ test("site files contain no account identifiers, emails or tokens", () => {
 
 test("sections appear in order", () => {
   const ids = [...html.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(ids, ["allocation", "hours", "stops", "research"]);
+  assert.deepEqual(ids, ["allocation", "stops", "compare", "research"]);
 });
 
-test("the static figure is the Balanced split, drawn to scale", () => {
-  const segments = [...html.matchAll(/class="seg seg-[abs]" style="--v:([\d.]+)"><b>([\d.]+)%</g)];
+test("the static figure is the default split, drawn to scale", () => {
+  const segments = [...html.matchAll(/class="seg seg-[abs]" style="--v:([\d.]+)"><b>\$([\d,]+)</g)];
   assert.deepEqual(segments.map((match) => Number(match[1])), [45.5, 19.5, 35]);
-  for (const [, drawn, printed] of segments) assert.equal(drawn, printed, "printed share differs from the drawn one");
+  for (const [, drawn, printed] of segments) assert.equal(Number(printed.replace(",", "")), Number(drawn) * 100, "printed amount differs from the drawn share of $10,000");
   // Padding or gaps would shift the scale, so the width is the share itself.
   assert.match(css, /\.seg \{[^}]*flex: none;[^}]*width: calc\(var\(--v\) \* 1%\)/s);
-  const budgets = [...html.matchAll(/<li style="--v:(\d+)"[^>]*>.*?(\d+)%<\/li>/g)].map((match) => [match[1], match[2]]);
-  assert.deepEqual(budgets, [["15", "15"], ["30", "30"], ["50", "50"]]);
+  const budgets = [...html.matchAll(/<li style="--v:(\d+)"[^>]*>\$([\d,]+)<\/li>/g)].map((match) => [match[1], match[2]]);
+  assert.deepEqual(budgets, [["15", "1,500"], ["30", "3,000"], ["50", "5,000"]]);
 });
 
-test("each level keeps its published exposure and drawdown budget", () => {
-  const tiers = [...html.matchAll(/value="(\d+)" data-budget="(\d+)"( checked)?> (\w+) <span>λ ([\d.]+)</g)]
-    .map(([, share, budget, checked, name, lambda]) => [name, Number(share), Number(budget), Number(lambda), Boolean(checked)]);
-  assert.deepEqual(tiers, [
-    ["Conservative", 35, 15, 0.35, false],
-    ["Balanced", 65, 30, 0.65, true],
-    ["Growth", 100, 50, 1, false]
-  ]);
+test("each answer keeps its published exposure and loss limit", () => {
+  const tiers = [...html.matchAll(/value="(\d+)" data-budget="(\d+)"( checked)?> \$([\d,]+)/g)]
+    .map(([, share, budget, checked, loss]) => [Number(share), Number(budget), loss, Boolean(checked)]);
+  assert.deepEqual(tiers, [[35, 15, "1,500", false], [65, 30, "3,000", true], [100, 50, "5,000", false]]);
   assert.match(appJs, /SLOT_SHARES = \[0\.7, 0\.3\]/);
-  assert.ok(html.includes("λ × portfolio + (1 − λ) × SHY"), "missing the sizing formula");
 });
 
 test("figures have a text equivalent and controls are operable", () => {
   assert.match(html, /<a class="skip-link" href="#main">/);
   assert.match(html, /<main id="main">/);
   assert.match(html, /role="status"/);
-  assert.match(html, /<legend>Risk level<\/legend>/);
-  assert.match(html, /Orders are allowed from 09:30 to 16:00 Eastern Time, or until 13:00 on half days\./);
+  assert.match(html, /<legend>[^<]*without selling\?<\/legend>/);
   assert.match(css, /\.theme \{ width: 44px; height: 44px;/);
   assert.match(css, /nav a \{[^}]*min-height: 44px/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /:focus-visible/);
+});
+
+test("the copy is plain and states the limits of the estimate", () => {
+  const copy = html.replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(copy, /λ|sharpe|drawdown|bayesian|sentinel|\bV[23]\b|\bslot\b/i, "jargon or a version name");
+  assert.match(copy, /one of five modelled ten-year paths/);
+  assert.match(copy, /does not sell/);
+  assert.match(copy, /within three years/);
+  assert.match(copy, /intraday add-on is not available/);
+  assert.doesNotMatch(copy, /nothing is levered/i, "the core holds a fund that moves twice the index");
 });
