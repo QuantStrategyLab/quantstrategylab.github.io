@@ -205,6 +205,6 @@ test("the copy is plain and states the limits of the estimate", () => {
   assert.match(copy, /one of five modelled ten-year paths/);
   assert.match(copy, /does not sell/);
   assert.match(copy, /within three years/);
-  assert.match(copy, /intraday add-on is not available/);
+  assert.match(copy, /Neither places orders yet/);
   assert.doesNotMatch(copy, /nothing is levered/i, "the core holds a fund that moves twice the index");
 });

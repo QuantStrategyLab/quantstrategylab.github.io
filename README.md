@@ -1,7 +1,5 @@
 # quantstrategylab.github.io
 
-English | [简体中文](README.zh-CN.md)
-
 Static organization landing site for QuantStrategyLab, served from `site/` via GitHub Pages.
 
 ## Status
