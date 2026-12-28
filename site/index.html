@@ -78,8 +78,8 @@
     </div>
     <p class="sr-only js-status" role="status"></p>
     <div class="caption">
-      <p><b>The loss is an estimate.</b> In about one of five modelled ten-year paths it was larger. It is counted from the highest value reached. At this loss the system stops adding risk, but it does not sell. Money you need within three years does not belong here.</p>
-      <p><b>This is the long-term core.</b> It never borrows. Part of the stock money sits in a fund that moves about twice as much as the Nasdaq 100 each day, up and down. This is the model split in a rising market, not anyone’s portfolio.</p>
+      <p><b>The loss is an estimate.</b> In about one of five modelled ten-year paths it was larger. It is counted from the highest value reached. At this loss the system stops adding risk, but it does not sell. The $5,000 level is for comparison only and will not be used with real money. Money you need within three years does not belong here.</p>
+      <p><b>This is the long-term core.</b> It never borrows. Part of the stock money sits in a fund that moves about twice as much as the Nasdaq 100 each day, up and down. This is the model split in a rising market, not anyone’s portfolio. An account too small to buy every fund holds a simpler version, which can lose more.</p>
       <p><b>Two add-ons are being built. Neither places orders yet.</b> One would trade the Nasdaq 100 within the same day and hold nothing overnight. The other would hold a fund that follows trends in many markets. Both would be paid for from the short-term bonds, not from the stocks. Each one has to work in a practice account first.</p>
     </div>
   </section>
@@ -87,7 +87,7 @@
   <section class="w part split" id="stops" aria-labelledby="stops-title">
     <div>
       <h2 id="stops-title">What stops it</h2>
-      <p>Every rule is tested automatically. A change that breaks a rule is rejected, and a missing check counts as a failed one.</p>
+      <p>The order rules are tested automatically. A code change that fails a required test is rejected. AI never forecasts prices, changes the rules or places orders.</p>
     </div>
     <table>
       <thead><tr><th scope="col">When this happens</th><th scope="col">The system does this</th></tr></thead>
@@ -95,8 +95,8 @@
         <tr class="halt"><td>A price or an account figure is missing, old or over its limit</td><td>Does not send the order</td></tr>
         <tr class="halt"><td>It is outside regular New York hours (09:30 to 16:00, earlier on half days)</td><td>Sends no orders</td></tr>
         <tr class="halt"><td>The loss limit is reached</td><td>Adds no new risk</td></tr>
-        <tr><td>The quarterly check raises an alert</td><td>Warns. The split stays the same</td></tr>
-        <tr><td>An AI check finds that the records do not match</td><td>Reports it. AI never forecasts prices, changes the rules or places orders</td></tr>
+        <tr class="halt"><td>The broker’s records and the system’s records do not match</td><td>Adds no new risk until they do</td></tr>
+        <tr><td>The quarterly review finds a problem (this review is still being built)</td><td>Warns. The split stays the same</td></tr>
       </tbody>
     </table>
   </section>
@@ -104,7 +104,7 @@
   <section class="w part split" id="compare" aria-labelledby="compare-title">
     <div>
       <h2 id="compare-title">What it is compared with</h2>
-      <p>Three simpler ways to invest the same deposits. If one of them does as well, it is the better choice.</p>
+      <p>Three simpler ways to invest the same deposits. If one of them does as well, it is the better choice. The regular report on this is still being built.</p>
     </div>
     <ol class="links">
       <li><b>Regular investing in QQQ</b><span>A fund of the 100 largest Nasdaq companies outside finance</span></li>
