@@ -13,7 +13,7 @@ const ALLOWED_LINKS = new Set([
   "https://github.com/QuantStrategyLab",
   "https://github.com/orgs/QuantStrategyLab/repositories",
   "https://github.com/QuantStrategyLab/QuantPlatformKit",
-  "https://github.com/QuantStrategyLab/UsEquityStrategies",
+  "https://github.com/QuantStrategyLab/QuantStrategies",
   "https://github.com/QuantStrategyLab/QuantAdvisorResearch",
   "/QuantAdvisorResearch/"
 ]);
