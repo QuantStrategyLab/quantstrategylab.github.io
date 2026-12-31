@@ -1,26 +1,26 @@
-# 行为准则
+# Code of Conduct
 
-本仓是公开仓库，参与者来自不同背景。要求很短：
+This repository is public and its participants come from different backgrounds. The rules are short.
 
-## 期望
+## Expected
 
-- 讨论对事不对人。指出问题时说明具体行为和影响，不评价动机或能力。
-- 接受「这里我错了」。技术结论靠证据改变，不靠谁说得更响。
-- 新人提问不因为基础而被打断或嘲讽。不懂就问是这个仓库允许的事。
+- Discuss the work, not the person. Describe the specific behavior and its effect; do not judge motives or ability.
+- Accept being wrong. Evidence settles technical questions, not volume.
+- Let newcomers ask basic questions without interruption or ridicule.
 
-## 不接受
+## Not accepted
 
-- 人身攻击、侮辱、贬低，以及针对身份特征的评论。
-- 性暗示或不受欢迎的关注。
-- 公开他人私人信息，包括真实姓名、住址、账号、联系方式。
-- 反复无视维护者已经说明的边界。
+- Personal attacks, insults, belittling, or comments about personal characteristics.
+- Sexual innuendo or unwelcome attention.
+- Publishing private information about others, including real names, addresses, accounts or contact details.
+- Repeatedly ignoring boundaries that a maintainer has stated.
 
-## 范围
+## Scope
 
-适用于仓库内的 Issue、PR、讨论，以及以本仓名义进行的公开交流。
+These rules apply to issues, pull requests and discussions in this repository, and to public communication on its behalf.
 
-## 处理
+## Enforcement
 
-维护者可以删除评论、关闭讨论、拒绝贡献，必要时屏蔽账号。处理按影响判断，不按次数累计。
+Maintainers may remove comments, close discussions, decline contributions and block accounts. They act on the effect of a behavior, not on a count of incidents.
 
-需要私下沟通时，用仓库 Security 页的私密报告渠道。
+To raise a concern privately, use the private reporting channel on the repository's Security page.

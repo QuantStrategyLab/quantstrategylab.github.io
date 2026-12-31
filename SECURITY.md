@@ -1,24 +1,24 @@
-# 安全说明
+# Security Policy
 
-## 报告问题
+## Reporting a vulnerability
 
-安全问题请通过 GitHub 的私密报告渠道提交（仓库 Security 页的 "Report a vulnerability"），不要开公开 Issue。公开 Issue 会同时通知到所有关注者，包括不该知道细节的人。
+Report security problems through GitHub's private channel ("Report a vulnerability" on the repository's Security page). Do not open a public issue: it notifies every watcher, including people who should not see the details.
 
-## 本仓的范围
+## Scope
 
-这是一个静态站点仓库：没有服务端、没有数据库、没有用户输入处理。因此通常意义上的注入、越权、会话类问题在这里不成立。
+This is a static site without a server, a database or user input. Injection, authorization and session problems in the usual sense do not apply here.
 
-真正相关的是**发布内容**：
+What matters is the published content:
 
-- `site/` 下的任何文件都会公开上线，包括注释和 `data-*` 属性。
-- 真实账号、主机名、内网地址、个人子域名、部署机路径出现在站点里，等同于公开。
-- 构建脚本读取的环境变量不应在产物里留下取值。
+- Every file under `site/` goes live, including comments and `data-*` attributes.
+- A real account, hostname, internal address, personal subdomain or deployment path on the site is public.
+- Environment variables read by build scripts must not leave their values in the output.
 
-## 不接受的
+## Out of scope
 
-- 依赖链上的问题请直接报给上游，本仓没有运行时依赖。
-- 社会工程、物理访问、对托管平台的拒绝服务不在范围内。
+- Problems in upstream projects: report them there. This repository has no runtime dependencies.
+- Social engineering, physical access, and denial of service against the hosting platform.
 
-## 处理方式
+## Handling
 
-确认后先私下沟通修复窗口，修复合并后再公开说明。修复前不会在公开 Issue 里描述细节。
+After confirming a report, maintainers agree on a repair window in private and publish an explanation once the repair is merged. Details do not appear in public issues before then.
