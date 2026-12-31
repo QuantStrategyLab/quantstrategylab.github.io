@@ -1,6 +1,6 @@
 # AGENTS.md
 
-## 内容边界
+## Content boundary
 
 <!-- content-boundary:begin -->
 - Public material carries no real resource names or accounts: write
@@ -16,35 +16,36 @@
   affects untracked files and is not evidence that nothing leaked.
 <!-- content-boundary:end -->
 
-## 项目是什么
+## What this repository is
 
-QuantStrategyLab 官网。静态站点，没有框架、没有服务端渲染、没有构建产物目录之外的运行时。Pages 工作流只上传 `site/`，其余目录不会进入公开站点。
+The QuantStrategyLab website: a static site without a framework, server-side rendering or any runtime. The Pages workflow uploads only `site/`; no other directory reaches the public site.
 
-## 技术栈
+## Stack
 
-纯 HTML/CSS，构建与测试用 Node 自带的 `node --test`。无第三方运行时依赖。
+Plain HTML and CSS. Builds and tests use Node's own `node --test`. No third-party runtime dependencies.
 
-## 目录
+## Layout
 
-- `site/` — 实际发布的站点：`index.html` 与 `assets/`。这是唯一会上线的目录。
-- `site-icons/` — 五个产品面的图标源文件、规格与构建输入。不上线。
-- `scripts/` — `build-site-icons.mjs` 生成图标，`site-icons-spec.mjs` 定义规格。
-- `tests/` — `node:test` 用例，覆盖图标生成与落地页。
+- `site/` — the published site: `index.html` and `assets/`. This is the only directory that goes live.
+- `site-icons/` — icon sources, specifications and build inputs of the product surfaces. Not published.
+- `scripts/` — `build-site-icons.mjs` generates the icons, `site-icons-spec.mjs` defines their specification.
+- `tests/` — `node:test` cases for icon generation and the landing page.
 
-## 本地验证
+## Local checks
 
 ```bash
 npm test
 python3 scripts/test_site.py && python3 scripts/check_site.py --phase 2
-# 组织通用文档规则（若同级已检出 .github）：
+# Organization documentation rules (with a sibling .github checkout):
 python3 ../.github/scripts/check_style.py --root . --phase 2
 ```
 
-`pretest` 会先跑 `build:icons`，所以这条命令同时验证图标能重新生成。改动只涉及文案时可只跑相关用例，并在 PR 里说明未跑的部分。
+`pretest` runs `build:icons` first, so `npm test` also proves that the icons can be regenerated. A text-only change may run just the relevant cases; name the skipped ones in the pull request.
 
-## 约束
+## Constraints
 
-- 站点是公开的：不写真实账号、内网主机名、个人子域名或部署机路径（GitHub 平台强制使用字面 `@username` 的 `.github/CODEOWNERS` 除外）。
-- 图标改动必须符合 `site-icons/spec` 的几何与对比度要求，测试会检查。
-- 只有 `site/` 会被发布；不要把仅供内部查看的材料放进 `site/`。
-- 仅当安装、配置或对外行为变化时更新 `README.md`，不在其中写 `this PR`、`remains unchanged` 或阶段流水线编号。
+- The site is public: no real accounts, internal hostnames, personal subdomains or deployment paths. The only exception is `.github/CODEOWNERS`, where GitHub requires a literal `@username`.
+- Icon changes must meet the geometry and contrast requirements in `scripts/site-icons-spec.mjs`; the tests check them.
+- Only `site/` is published. Do not put internal material there.
+- Write documentation, code and comments in English.
+- Update `README.md` only when installation, configuration or public behavior changes. Do not write `this PR`, `remains unchanged` or pipeline stage numbers in it.

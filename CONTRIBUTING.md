@@ -1,31 +1,31 @@
-# 贡献说明
+# Contributing
 
-本仓是 QuantStrategyLab 官网，公开可读。改动请走 Pull Request，不直接推 `main`。
+This repository holds the public QuantStrategyLab website. Open a pull request for every change; do not push to `main`.
 
-## 提交前
+## Before you submit
 
 ```bash
 npm test
 ```
 
-`pretest` 会重新生成图标，所以这条命令同时验证图标输入与生成结果一致。只改文案时至少跑相关用例，并在 PR 里写明哪些没跑、为什么。
+`pretest` regenerates the icons, so this command also proves that the icon inputs match the generated files. For a text-only change, run at least the relevant cases and state in the pull request which ones you skipped and why.
 
-## PR 里要写清
+## What the pull request must say
 
-- 改了什么，以及不改会怎样。
-- 实际执行了哪些检查、结果如何；没执行的说明原因。
-- 是否涉及发布内容的变化（`site/` 下的任何东西都会上线）。
+- What changed, and what happens without the change.
+- Which checks you ran and their results; give the reason for any you did not run.
+- Whether published content changes. Everything under `site/` goes live.
 
-## 内容要求
+## Content rules
 
-站点公开，所以：
+The site is public, so:
 
-- 不写真实账号、主机名、内网地址、个人子域名或部署机绝对路径。
-- 示例用占位符，不用真实取值。
-- 不提交凭据、Token、证书或环境配置文件。
+- Do not write real accounts, hostnames, internal addresses, personal subdomains or absolute deployment paths.
+- Use placeholders in examples, not real values.
+- Do not commit credentials, tokens, certificates or environment files.
 
-## 提交信息
+## Commit messages
 
-一句话说清改动的祈使句，例如 `docs: 补充图标安装说明`。一个 PR 只做一件事，不夹带无关改动。
+Use one imperative sentence that states the change, for example `docs: add icon installation steps`. Keep each pull request to one purpose.
 
 Documentation follows the [QuantStrategyLab documentation style guide](https://github.com/QuantStrategyLab/.github/blob/main/docs/STYLE_GUIDE.md).
